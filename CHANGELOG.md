@@ -22,7 +22,6 @@
 - 调整二简词：`lt` 两天、`st` 三天、`sp` 碎片、`jt` 几天。
 - 保留“冕”“冒”上视同日的容错码：`mmov`、`mcoo`。
 - 保留容错码：咸 `xmwk`、威 `wwwn`。
-- 移除错码：咸 `xmak`。
 - 清理 flypy 词库中的低俗、色情、性交易及侮辱性词条，共 88 个词（100 行），涉及 `flypy.primary`、`flypy.secondary`、`flypy.off.table`、`flypy.full.code.chars`、`flypy.rare.ext.chars`、`flypy.user`：
   - 卖春、卖淫、卖淫嫖娼、嫖、嫖妓、嫖娼、嫖客、嫖宿、嫖赌、白嫖、招嫖、吃喝嫖赌
   - 妓、妓女、娼、娼妓、暗娼、婊、婊子、皮条、皮条客、拉皮条、破鞋、春宫

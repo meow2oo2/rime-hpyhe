@@ -154,7 +154,7 @@ iOS 元书把 Rime 文件分为「应用」和「键盘」两个镜像目录，�
 
 ## 鸣谢
 
-- [小鹤音形](https://flypy.com/) — 方案与码表来源
+- [小鹤音形](https://flypy.cc) — 方案与码表来源
 - 小鹤音形_清风便携版 v1.26.9c（官方发行版）— `flypy.dict.yaml` 主体词库
 - [kchen0x/rime-crane](https://github.com/kchen0x/rime-crane) — 整合包整理与参考配置
 - [flexHe/rime-flypy](https://github.com/flexHe/rime-flypy) — 生僻字扩展码表

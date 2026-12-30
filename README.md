@@ -157,8 +157,8 @@ iOS 元书把 Rime 文件分为「应用」和「键盘」两个镜像目录，�
 - [小鹤音形](https://flypy.cc) — 方案与码表来源
 - 小鹤音形_清风便携版 v1.26.9c（官方发行版）— `flypy.dict.yaml` 主体词库
 - [kchen0x/rime-crane](https://github.com/kchen0x/rime-crane) — 整合包整理与参考配置
-- [flexHe/rime-flypy](https://github.com/flexHe/rime-flypy) — 生僻字扩展码表
-- [rime-pinyin-simp](https://github.com/GooDoGCat/rime-pinyin-simp) — 袖珍简体极简拼音词库
+- [ryan00zou/rime-xhup](https://github.com/ryan00zou/rime-xhup) — 生僻字扩展码表
+- [rime-pinyin-simp](https://github.com/rime/rime-pinyin-simp) — 袖珍简体极简拼音词库
 - [ECDICT](https://github.com/skywind3000/ECDICT) — 英文释义数据
 - [万象拼音](https://github.com/amzxyz/rime_wanxiang) — 日期、金额大写、计算器等 Lua 模块来源
 - [Rime 输入法引擎](https://github.com/rime/librime) — 跨平台的输入法算法框架，四码定长、自动上屏、原生反查等配置支撑

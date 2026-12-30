@@ -1,0 +1,83 @@
+# Rime schema
+# encoding: utf-8
+# 开心小鹤 · 常驻拼音方案（全拼，词典索引 pinyin → cn_dicts/pinyin_simp）
+# 方案切换后常驻于 schema_list；词库文件在 cn_dicts/
+
+__include: shared:/
+
+schema:
+  schema_id: pinyin
+  name: 袖珍拼音
+  version: "2026.12.26"
+  description: |
+    开心小鹤附带的常驻全拼方案（rime-pinyin-simp 袖珍简体词库）。
+    词库目录：cn_dicts/
+
+switches:
+  __include: shared:/switches_cn_base
+
+engine:
+  processors:
+    - lua_processor@*flypy_temp_schema*G  # 临时切换守卫：与 flypy 联动，触发键返回/切 pinyin
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    __include: shared:/engine_translators_common
+    __append:
+      - script_translator
+  filters:
+    # - simplifier@zh_trad
+    - simplifier@s2t
+    - simplifier@s2hk
+    - simplifier@s2tw
+    - uniquifier
+
+speller:
+  alphabet: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ;']`"
+  initials: "`;abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  delimiter: " '"
+  algebra:
+    # 去除独立鼻音音节，避免 n / ng 只命中「嗯、唔」
+    - erase/^hm$/
+    - erase/^m$/
+    - erase/^n$/
+    - erase/^ng$/
+    # 简拼：每个音节取首字母，zh/ch/sh 取声母
+    - abbrev/^([a-z]).+$/$1/
+    - abbrev/^([zcs]h).+$/$1/
+    # u、v 兼容
+    - derive/^([nl])ue$/$1ve/
+    - derive/^([nl])ve$/$1ue/
+    - derive/^([jqxy])u$/$1v/
+    - derive/^([jqxy])v$/$1u/
+
+# 说明：pinyin 作为临时目标时，返回键由 flypy_temp_schema.lua 在切换前记录的状态决定；
+# 手动常驻 pinyin 时本方案不拦截任何触发键。
+translator:
+  dictionary: pinyin
+  enable_user_dict: true
+  enable_completion: true
+  # enable_correction: true
+  spelling_hints: 0
+  preedit_format:
+    - xform/([nl])v/$1ü/
+    - xform/([nl])ue/$1üe/
+    - xform/([jqxy])v/$1u/
+
+recognizer:
+  import_preset: default
+  patterns:
+    __include: shared:/recognizer_patterns_common
+

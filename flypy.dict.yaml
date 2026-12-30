@@ -1,0 +1,36 @@
+# Rime dictionary
+# encoding: utf-8
+# 开心小鹤 · 小鹤音形主词库索引（name: flypy）
+# 词库来源：官方小鹤音形_清风便携版 v1.26.9c（经 flexHe 整合包整理）
+# 非官方扩展码；二简次选已移至可选扩展表（ext_shortcode_sec_l2）
+---
+name: flypy
+version: "2026.12.27"
+sort: original
+
+import_tables:
+  - flypy_dicts/flypy.user.top          # 用户置顶码表
+  - flypy_dicts/flypy.user              # 用户自用词
+
+  - flypy_dicts/flypy.primary           # 首选字词
+  - flypy_dicts/flypy.secondary         # 次选字词
+  - flypy_dicts/flypy.whimsicality      # 随心码
+  - flypy_dicts/flypy.off.table         # 表外字
+  - flypy_dicts/flypy.shortcode.sec.l1  # 一简次选
+
+  - flypy_dicts/flypy.user.ext          # 非官方扩展码
+  - flypy_dicts/flypy.shortcode.l3    # 三简（约5000条）
+  - flypy_dicts/flypy.full.code.words    # 全码词（约500条）
+  - flypy_dicts/flypy.symbols      # 快符（; 引导）
+  - flypy_dicts/flypy.emoji      # 表情（; 引导）
+
+  # --- 字词典扩展表：保留导入项但保持注释，不参与主码表编译 ---
+  # 运行时由 lua/flypy_ext.lua 按各自独立开关懒加载（开关关闭时不会读取文件）：
+  # - flypy_dicts/flypy.shortcode.sec.l2   # 二简次选单字（ext_shortcode_sec_l2，约74条）
+  # - flypy_dicts/flypy.full.code.chars    # 全码字（ext_full_code_chars，约1650条）
+  # - flypy_dicts/flypy.rare.chars         # 生僻字（ext_rare_chars，约500条）
+  # - flypy_dicts/flypy.rare.ext.chars     # 生僻字扩展（ext_rare_ext，约3.6万条）
+
+
+
+...

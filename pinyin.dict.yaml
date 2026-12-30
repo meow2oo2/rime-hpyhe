@@ -1,0 +1,11 @@
+# Rime dictionary
+# encoding: utf-8
+# 开心小鹤 · 拼音方案词典索引（词库在 cn_dicts/）
+# 词库改用 rime-pinyin-simp 极简词库（单字 1.7 万 / 词 4.8 万），取舍见 README
+---
+name: pinyin
+version: "2026.12.28"
+sort: by_weight
+import_tables:
+  - cn_dicts/pinyin_simp
+...

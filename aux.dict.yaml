@@ -1,0 +1,10 @@
+# Rime dictionary
+# encoding: utf-8
+# 开心小鹤 · 拼字辅助
+---
+name: aux
+version: "2026.12.26"
+sort: by_weight
+import_tables:
+  - flypy_dicts/flypy.reverse.radical 
+...

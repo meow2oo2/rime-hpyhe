@@ -1,0 +1,143 @@
+# Rime schema
+# encoding: utf-8
+#
+# 开心小鹤 —— 基于官方小鹤音形（清风 v1.26.9c）整合（公共配置整文件引用版）
+
+__include: shared:/
+
+schema:
+  schema_id: flypy
+  name: 开心小鹤
+  version: "2026.12.27"
+  author:
+    - 小鹤音形方案设计：何海峰 flypy.cc
+    - 开心小鹤整合：按用户规则整理
+  description: |
+    开心小鹤：小鹤音形 + 开关注释（带调拼音/带调注音/全码/短码/简拆/细拆）
+    + 字词典扩展开关 + ok 原生反查 + ob/oz/oa 字根反查 + ` 万能键
+    + 删除表 + 临时切换 english / pinyin schema。
+  dependencies:
+    - aux    # 触发部署时编译反查索引
+
+switches:
+  __include: shared:/switches_cn_base
+  __append:
+    # 注释显示（单选组）
+    - options:
+        - comment_off
+        - comment_pinyin
+        - comment_zhuyin
+        - comment_full
+        - comment_short
+        - comment_brief
+        - comment_detail
+      states: [ 注释关, 拼音, 注音, 全码, 短码, 简拆, 细拆 ]
+    # 字词典扩展（4 个独立开关，可同时开启）
+    - name: ext_shortcode_sec_l2
+      states: [ 二简次选关, 二简次选开 ]
+    - name: ext_full_code_chars
+      states: [ 全码字关, 全码字开 ]
+    - name: ext_rare_chars
+      states: [ 生僻字关, 生僻字开 ]
+    - name: ext_rare_ext
+      states: [ 生僻字扩展关, 生僻字扩展开 ]
+
+engine:
+  processors:
+    - lua_processor@*flypy_temp_schema*P           # 临时切换 english / pinyin schema（~ / \）
+    - ascii_composer
+    - recognizer
+    - lua_processor@*flypy_delete*P                # Ctrl+Delete 把高亮候选写入删除表
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - affix_segmentor@aux                          # ok 拼音叠字（原生反查）
+    - affix_segmentor@roots_parts                  # ob+键位 部件部首表
+    - affix_segmentor@roots_small                  # oz+键位 小字字根表
+    - affix_segmentor@roots_both                   # oa+键位 两表合查
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    __include: shared:/engine_translators_common
+    __append:
+      - table_translator                             # 主码表 flypy.dict.yaml
+      - lua_translator@*flypy_ext                    # 可选扩展（4 个独立开关）
+      - reverse_lookup_translator@aux                # ok 拼音叠字
+      - lua_translator@*flypy_lookup*parts           # ob+键位 部件部首表
+      - lua_translator@*flypy_lookup*small           # oz+键位 小字字根表
+      - lua_translator@*flypy_lookup*both            # oa+键位 两表合查
+      - lua_translator@*flypy_wildcard               # ` 万能键（全码通配）
+      - history_translator@history                   # ;f 重复上屏
+  filters:
+    - lua_filter@*flypy_delete*F                     # 删除/屏蔽表
+    - lua_filter@*flypy_comment                      # 注释显示（由注释单选组控制）
+    # - simplifier@zh_trad
+    - simplifier@s2t
+    - simplifier@s2hk
+    - simplifier@s2tw
+    - uniquifier
+
+speller:
+  alphabet: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ;']`"
+  initials: "`;abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  finals: ""
+  delimiter: " '"
+  max_code_length: 4        # 四码定长
+  auto_select: true         # 四码候选唯一时自动上屏；不唯一时第五码顶首选
+  auto_select_pattern: ^;.$|^[a-z]{4}$
+  auto_clear: max_length    # manual|auto|max_length|达到最长码时后码顶上清屏
+
+translator:
+  dictionary: flypy
+  enable_charset_filter: false
+  enable_sentence: false
+  enable_encoder: false
+  enable_completion: false
+  encode_commit_history: false
+  enable_user_dict: false
+  initial_quality: 1
+
+aux:
+  tag: reverse_lookup
+  dictionary: aux
+  prefix: "ok"
+  tips: "〔拼音叠字〕"
+  enable_completion: false
+
+roots_parts:
+  tag: roots_parts
+  prefix: "ob"
+  tips: "〔部件部首〕"
+
+roots_small:
+  tag: roots_small
+  prefix: "oz"
+  tips: "〔小字字根〕"
+
+roots_both:
+  tag: roots_both
+  prefix: "oa"
+  tips: "〔部件＋小字〕"
+
+# ---- 删除/屏蔽表（flypy_dicts/flypy.delete.dict.yaml）----
+flypy_delete:
+  hotkey: "Control+Delete"
+
+recognizer:
+  import_preset: default
+  patterns:
+    __include: shared:/recognizer_patterns_common
+    wildcard: "^`[a-z`]+$"   # 匹配以 ` 开头，后跟字母或 ` 的输入
+    roots_parts: "^ob[a-z]?$"
+    roots_small: "^oz[a-z]?$"
+    roots_both: "^oa[a-z]?$"
+    reverse_lookup: "^ok[a-z]*$"   # ok 拼音叠字
+    url: "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$|^[a-z]+[.].+$"
+

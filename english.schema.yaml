@@ -1,0 +1,78 @@
+# Rime schema
+# encoding: utf-8
+# 开心小鹤 · 常驻英文方案（词典索引 english → en_dicts/）
+# 方案切换后常驻于 schema_list；词库文件在 en_dicts/
+
+__include: shared:/
+
+schema:
+  schema_id: english
+  name: 双解英文
+  version: "2026.12.26"
+  description: |
+    开心小鹤附带的常驻英文方案，词库来自 rime-ice 英文词库（20k 常见词 + 自定义/扩展/私有缩写）。
+    词库目录：en_dicts/；大小写候选由 word_autocaps.lua 补全。
+
+switches:
+  - name: ascii_mode
+    states: [ 候选, 直通 ]
+  - name: eng_comment      # 候选旁显示中文释义（ECDICT）
+    states: [ 无释义, 释义 ]
+
+engine:
+  processors:
+    - lua_processor@*flypy_temp_schema*G  # 临时切换守卫：与 flypy 联动，触发键返回/切 pinyin
+    - lua_processor@*word_autocaps*processor   # 必须在 ascii_composer / speller 之前
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    __include: shared:/engine_translators_common
+    __append:
+      - table_translator
+      - echo_translator
+      - lua_translator@*word_autocaps*translator
+  filters:
+    - lua_filter@*eng_comment      # 一定要在word_autocaps前面
+    - lua_filter@*word_autocaps*filter
+    - uniquifier
+
+speller:
+  alphabet: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ;'-_]`"
+  initials: "`;abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  delimiter: " '"
+
+# 说明：english 作为临时目标时，返回键由 flypy_temp_schema.lua 在切换前记录的状态决定；
+# 手动常驻 english 时本方案不拦截任何触发键。
+translator:
+  dictionary: english
+  enable_charset_filter: false
+  enable_sentence: false
+  enable_encoder: false
+  enable_user_dict: false
+  enable_completion: true
+  spelling_hints: 0
+  comment_format:
+    - "xform/^~.*$//"
+
+recognizer:
+  import_preset: default
+  patterns:
+    __include: shared:/recognizer_patterns_common
+    uppercase: ""
+
+# 覆盖 shared.yaml 的默认 page_size: 5
+menu:
+  page_size: 7
+

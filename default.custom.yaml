@@ -1,0 +1,39 @@
+# 开心小鹤 · 默认配置（librime >= 1.19.0）
+patch:
+  schema_list:
+    - schema: flypy
+    - schema: pinyin
+    - schema: english
+  menu/page_size: 5
+  switcher/hotkeys:
+    - "Control+grave"
+    - "Control+Shift+grave"
+  # 开关记忆：librime switcher 会把以下 option 状态写入 user.yaml 的 var/option
+  switcher/save_options:
+    - ascii_mode
+    - full_shape
+    - ascii_punct
+    # - zh_trad
+    - s2s
+    - s2t
+    - s2hk
+    - s2tw
+    - eng_comment
+    - comment_off
+    - comment_pinyin
+    - comment_zhuyin
+    - comment_full
+    - comment_short
+    - comment_brief
+    - comment_detail
+    - ext_shortcode_sec_l2
+    - ext_full_code_chars
+    - ext_rare_chars
+    - ext_rare_ext
+  "ascii_composer/good_old_caps_lock": true
+  "ascii_composer/switch_key":
+    Caps_Lock: noop
+    Control_L: noop
+    Control_R: noop
+    Shift_L: commit_code
+    Shift_R: noop

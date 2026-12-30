@@ -1,0 +1,132 @@
+# Rime shared files
+# encoding: utf-8
+# version: "2026.12.26"
+
+# 开心小鹤 · 共享配置文件
+
+# 公共中文开关
+switches_cn_base:
+  - name: ascii_mode
+    states: [ 中文, 英文 ]
+  - name: ascii_punct
+    states: [ 中标, 英标 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+#   - name: zh_trad
+#     states: [ 简体, 繁体 ]
+  - options: [ s2s, s2t, s2hk, s2tw ]
+    states: [ 简体, 通繁, 港繁, 臺繁 ]
+
+# 默认选单页大小
+menu:
+  page_size: 5
+
+# 重复上屏（;f）配置
+history:
+  input: ;f
+  size: 1
+  initial_quality: 1
+
+# 公共编辑器：Tab 上屏注释
+editor:
+  bindings:
+    Tab: commit_comment
+
+# 公共标点
+punctuator:
+  import_preset: symbols
+
+# 公共按键绑定（含 shijian 引导键）
+key_binder:
+  import_preset: default
+  shijian_keys: ["/", "o"]
+  bindings:
+    - {accept: minus, send: Page_Up, when: paging}
+    - {accept: equal, send: Page_Down, when: has_menu}
+    - {accept: comma, send: comma, when: paging}
+    - {accept: space, send: Return, when: composing and has_menu}
+    - {accept: semicolon, send: 2, when: has_menu}
+    - {accept: period, send: 3, when: has_menu}
+    - {accept: Release+period, send: period, when: composing and not has_menu}
+    - {accept: Release+comma, send: comma, when: composing}
+    - {accept: "Shift+Tab", send: Left, when: composing}
+    - {accept: "Shift_R", send: Escape, when: composing}
+    - {accept: "Shift+space", toggle: full_shape, when: always}
+    - {accept: "Control+period", toggle: ascii_punct, when: always}
+
+# 公共翻译器（时间日期/农历、金额大写、计算器、重复上屏）
+engine_translators_common:
+  - punct_translator
+  - lua_translator@*shijian
+  - lua_translator@*number_conversion
+  - lua_translator@*super_calculator
+  - history_translator@history
+
+# 公共识别规则（时间/日期/金额/计算器/斜杠引导）
+recognizer_patterns_common:
+  punct: "^/([0-9]0?|[A-Za-z]+)$"
+  number: "^R[0-9]+[.]?[0-9]*$"
+  calculator: "^V.*$"
+  yr1: "^N0[1-9]?0?[1-9]?"
+  yr2: "^N1[02]?0?[1-9]?"
+  yr3: "^N0[1-9]?[1-2]?[1-9]?"
+  yr4: "^N1[02]?[1-2]?[1-9]?"
+  yr5: "^N0[1-9]?3?[01]?"
+  yr6: "^N1[02]?3?[01]?"
+  nyr1: "^N19?[0-9]?[0-9]?[0-1]?[0-9]?[0-9]?[0-9]?"
+  nyr2: "^N20?[0-9]?[0-9]?[0-1]?[0-9]?[0-9]?[0-9]?"
+
+# 公共日期时间格式
+date_formats:
+  - "Y年m月d日"
+  - "Y-m-d"
+  - "Y/m/d"
+  - "Y.m.d"
+  - "Ymd"
+  - "Y年n月j日"
+  - "y年n月j日"
+  - "n月j日"
+time_formats:
+  - "H:M"
+  - "H点M分"
+  - "H:M:S"
+  - "H时M分S秒"
+  - "AI:M"
+  - "I:M P"
+datetime_formats:
+  - "Y-m-d H:M:S"
+  - "Y-m-dTH:M:S O"
+  - "YmdHMS"
+  - "Y年m月d日 H点M分"
+  - "y/m/d I:M p"
+english_date_formats:
+  - "B j, Y"
+  - "j b Y"
+  - "Y-m-d"
+
+# 公共简繁切换
+# zh_trad:
+#   option_name: zh_trad
+#   opencc_config: s2t.json
+#   tips: none
+#   tags: [ abc, number, shijian ]
+
+s2t:
+  option_name: s2t
+  opencc_config: s2t.json
+  tips: none
+  tags: [ abc, number, shijian ]
+
+s2hk:
+  option_name: s2hk
+  opencc_config: s2hk.json
+  tips: none
+  tags: [ abc, number, shijian ]
+
+s2tw:
+  option_name: s2tw
+  opencc_config: s2tw.json
+  tips: none
+  tags: [ abc, number, shijian ]
+
+

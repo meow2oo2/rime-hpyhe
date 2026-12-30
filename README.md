@@ -46,7 +46,7 @@ auto_clear: max_length
 | `ascii_mode` | 中文 / 英文 | 中英切换 |
 | `ascii_punct` | 中标 / 英标 | 标点形态 |
 | `full_shape` | 半角 / 全角 | 全半角形态 |
-| `zh_trad` | 简体 / 繁体 | OpenCC 输出转换 |
+| `s2s` `s2t` `s2hk` `s2tw` | 简体 / 通繁 / 港繁 / 臺繁 | 简繁单选组 |
 | `comment_*` | 注释关 / 拼音 / 注音 / 全码 / 短码 / 简拆 / 细拆 | 注释单选组 |
 | `ext_shortcode_sec_l2` | 关 / 开 | 二简次选 |
 | `ext_full_code_chars` | 关 / 开 | 全码字 |

@@ -2,6 +2,10 @@
 
 本文件记录开心小鹤 Rime 方案的输入相关变更。
 
+## 2026-12-31
+
+- 清理 `opencc/s2t.json`、`s2hk.json`、`s2tw.json`、`emoji.json`：删除 OpenCC 1.4.2 已不接受的旧版 `segmentation` 字段，并为分组词典显式补上 `"match_policy": "short_circuit"`，消除首次简繁转换时的配置 schema 警告，降低词典加载内存占用。
+
 ## 2026-12-30
 
 - 官方将“尢”拆分为“𠂇”“乛”。本方案保留“尢”作为小字字根，并保留以下 6 个字的对应编码：

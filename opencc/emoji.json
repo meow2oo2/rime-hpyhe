@@ -1,23 +1,5 @@
 {
   "name": "Emoji",
-
-  "segmentation": {
-    "type": "mmseg",
-    "dict": {
-      "type": "group",
-      "dicts": [
-        {
-          "type": "text",
-          "file": "Custom_Emoji.txt"
-        },
-        {
-          "type": "ocd2",
-          "file": "emoji.ocd2"
-        }
-      ]
-    }
-  },
-
   "conversion_chain": [
     {
       "dict": {
@@ -31,7 +13,8 @@
             "type": "ocd2",
             "file": "emoji.ocd2"
           }
-        ]
+        ],
+        "match_policy": "short_circuit"
       }
     }
   ]

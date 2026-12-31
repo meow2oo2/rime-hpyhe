@@ -4,6 +4,8 @@
 
 ## 2026-12-31
 
+- 调整全码词 `whtu`：妄图 → 网图。
+- 新增用户置顶词 `yiiu` 移除。
 - 清理 `opencc/s2t.json`、`s2hk.json`、`s2tw.json`、`emoji.json`：删除 OpenCC 1.4.2 已不接受的旧版 `segmentation` 字段，并为分组词典显式补上 `"match_policy": "short_circuit"`，消除首次简繁转换时的配置 schema 警告，降低词典加载内存占用。
 
 ## 2026-12-30

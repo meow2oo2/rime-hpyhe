@@ -5,7 +5,7 @@
 
 ---
 name: flypy.user.top
-version: "2026.12.26"
+version: "2026.12.31"
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -43,4 +43,5 @@ use_preset_vocabulary: false
 一下	yixx
 一直	yivi
 一片	yipm
+移除	yiiu
 在线	zdxm

@@ -152,6 +152,17 @@ iOS 元书把 Rime 文件分为「应用」和「键盘」两个镜像目录，�
 
 完整更新记录见 [CHANGELOG.md](CHANGELOG.md)。
 
+## 九、本地构建与打包
+
+发布包从仓库源码生成，不修改仓库文件：
+
+```bash
+make build   # 生成 dist/rime-hpyhe.zip
+make clean   # 清理 dist/
+```
+
+打包时会排除 `installation.yaml`、`user.yaml`、`*.userdb` / `*.userdb.*`、`sync/`、`build/`、`snapshots/`、`*.md`、脚本与 CI 文件。GitHub Actions 会在推送 `main` 或手动触发时执行 `make build`，并替换 Release `rime-hpyhe` 的 `rime-hpyhe.zip` 附件。
+
 ## 鸣谢
 
 - [小鹤音形](https://flypy.cc) — 方案与码表来源

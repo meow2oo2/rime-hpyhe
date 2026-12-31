@@ -161,7 +161,7 @@ make build   # 生成 dist/rime-hpyhe.zip
 make clean   # 清理 dist/
 ```
 
-打包时会排除 `installation.yaml`、`user.yaml`、`*.userdb` / `*.userdb.*`、`sync/`、`build/`、`snapshots/`、`*.md`、脚本与 CI 文件。GitHub Actions 会在推送 `main` 或手动触发时执行 `make build`，并替换 Release `rime-hpyhe` 的 `rime-hpyhe.zip` 附件。
+打包时会排除 `installation.yaml`、`user.yaml`、`*.userdb` / `*.userdb.*`、`sync/`、`build/`、`snapshots/`、除 `README.md` 和 `CHANGELOG.md` 外的 `*.md`、脚本与 CI 文件。GitHub Actions 会在推送 `main` 或手动触发时执行 `make build`，并替换 Release `rime-hpyhe` 的 `rime-hpyhe.zip` 附件。
 
 ## 鸣谢
 

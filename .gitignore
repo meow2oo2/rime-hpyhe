@@ -1,1 +1,8 @@
 dist/
+installation.yaml
+user.yaml
+*.userdb
+*.userdb.*
+sync/
+build/
+snapshots/

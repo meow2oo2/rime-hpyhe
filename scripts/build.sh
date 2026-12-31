@@ -40,6 +40,8 @@ rsync -a \
   --exclude='build/' \
   --exclude='sync/' \
   --exclude='snapshots/' \
+  --include='/README.md' \
+  --include='/CHANGELOG.md' \
   --exclude='*.md' \
   --exclude='/installation.yaml' \
   --exclude='/user.yaml' \

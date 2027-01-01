@@ -1,3 +1,4 @@
+-- @nullmeow 开心小鹤 https://github.com/nullmeow/rime-hpyhe
 --[[
 flypy_delete.lua —— 开心小鹤 · 删除/屏蔽字词表（flypy_dicts/flypy.delete）
 

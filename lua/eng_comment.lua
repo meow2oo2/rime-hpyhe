@@ -1,3 +1,4 @@
+-- @nullmeow 开心小鹤 https://github.com/nullmeow/rime-hpyhe
 --[[
 eng_comment.lua —— 拆分「单词|中文释义」候选文本，并按 eng_comment 开关显示释义
 

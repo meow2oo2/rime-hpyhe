@@ -1,3 +1,4 @@
+-- @nullmeow 开心小鹤 https://github.com/nullmeow/rime-hpyhe
 --[[
 flypy_lookup.lua —— 开心小鹤 · 反查 / 拼音叠字数源（不新增 schema、不生成额外词典）
 

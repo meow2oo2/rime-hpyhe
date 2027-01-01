@@ -5,7 +5,7 @@
 # 非官方扩展码；二简次选已移至可选扩展表（ext_shortcode_sec_l2）
 ---
 name: flypy
-version: "2026.12.27"
+version: "2027.01.01"
 sort: original
 
 import_tables:

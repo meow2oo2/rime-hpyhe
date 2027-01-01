@@ -1,3 +1,4 @@
+-- @nullmeow 开心小鹤 https://github.com/nullmeow/rime-hpyhe
 --[[
 flypy_temp_schema.lua —— 以常驻 flypy 为根的临时中英文切换（/en、/cn）
 

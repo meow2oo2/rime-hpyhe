@@ -1,3 +1,4 @@
+-- @nullmeow 开心小鹤 https://github.com/nullmeow/rime-hpyhe
 --[[
 flypy_comment.lua —— 开心小鹤 · 单字候选注释（comment）开关控制
 

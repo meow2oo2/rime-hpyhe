@@ -1,3 +1,4 @@
+-- @nullmeow 开心小鹤 https://github.com/nullmeow/rime-hpyhe
 --[[
 flypy_ext.lua —— 开心小鹤 · 字词典扩展开关（4 个独立布尔开关）翻译器
 

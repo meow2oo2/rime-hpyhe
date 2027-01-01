@@ -8,7 +8,7 @@ __include: shared:/
 schema:
   schema_id: flypy
   name: 开心小鹤
-  version: "2026.12.27"
+  version: "2027.01.01"
   author:
     - 小鹤音形方案设计：何海峰 flypy.cc
     - 开心小鹤整合：按用户规则整理
@@ -44,7 +44,7 @@ switches:
 
 engine:
   processors:
-    - lua_processor@*flypy_temp_schema*P           # 临时切换 english / pinyin schema（~ / \）
+    - lua_processor@*flypy_temp_schema*P           # 临时切换 english / pinyin schema（/en、/cn）
     - ascii_composer
     - recognizer
     - lua_processor@*flypy_delete*P                # Ctrl+Delete 把高亮候选写入删除表

@@ -1,8 +1,8 @@
 # Rime dictionary
 # encoding: utf-8
 # 开心小鹤 · 辅码表 1：全码（标准 Rime 词典，一字多码拆多行）
-# 同一字的多个全码各占一行：既可被 table_translator@xhrm_full 原生翻译，
-# 也可由 xhrm_comment.lua 按字聚合全部全码显示注释（不会相互覆盖）。
+# 同一字的多个全码各占一行：由 flypy_comment.lua 按字聚合全部全码显示注释（不会相互覆盖），
+# 同时作为万能键的全码数据源。
 ---
 name: flypy.reverse.code
 version: "2026.12.27"

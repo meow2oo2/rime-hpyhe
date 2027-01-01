@@ -1,3 +1,4 @@
+-- @nullmeow 开心小鹤 https://github.com/nullmeow/rime-hpyhe
 --[[
 flypy_tab_comment.lua —— 开心小鹤 · Tab 上屏当前候选注释
 

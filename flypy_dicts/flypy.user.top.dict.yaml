@@ -5,7 +5,7 @@
 
 ---
 name: flypy.user.top
-version: "2026.12.31"
+version: "2027.01.01"
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -45,3 +45,9 @@ use_preset_vocabulary: false
 一片	yipm
 移除	yiiu
 在线	zdxm
+# 全码首选补充 5 个固词
+微软	wwrr
+中心	vsxb
+微信	wwxb
+网友	whyz
+反思	fjsi

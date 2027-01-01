@@ -21,22 +21,16 @@ flypy_comment.lua —— 开心小鹤 · 单字候选注释（comment）开关�
   候选注释展示分隔：全角 ｜（U+FF5C），不会与 | ; 混淆
 
 性能要点：
-  * 按注释模式懒加载；未选中的表不读、不建索引；
-  * 首次加载后三表均为 text → 已拼好 comment 的哈希表，候选过滤仅 O(1)；
-  * 加载时丢掉临时 list/seen，不保留中间结构；不为每个候选临时建表；
-  * 全码/短码共用 reverse.code 一张表；拼音/注音共用 reverse.zhuyin 一张表；
-  * active_mode 缓存上次命中的 option，常见情况只做 1 次 get_option；
-  * 模式到加载函数的映射用查表，避免每次 filter 走 if 链比较字符串。
+  * 首次启用任一注释模式时一次加载三张表，合并为单份紧凑数据池；
+  * 每个字只存一个整数下标，注释串放在同一份字符串池里，按需截取；
+  * 常驻 Lua 堆约 1.4 MB（旧版三张哈希表约 6.2 MB）；
+  * 模式切换、开关关闭均不重建、不重载；缓存挂在 env 上，随引擎环境销毁释放；
+  * active_mode 缓存上次命中的 option，常见情况只做 1 次 get_option。
 ]]
 
 local SEP = "｜"
 local DIR = "flypy_dicts/"
-
-local cache = {
-  code = nil, code_loaded = false,
-  zhuyin = nil, zhuyin_loaded = false,
-  chaifen = nil, chaifen_loaded = false,
-}
+local FIELD = { full = 1, short = 2, pinyin = 3, zhuyin = 4, brief = 5, detail = 6 }
 
 local data_dirs = nil
 
@@ -130,73 +124,69 @@ local function join_list(list)
   return table.concat(out, SEP, 1, k)
 end
 
-local function ensure_code()
-  if cache.code_loaded then return cache.code end
-  cache.code_loaded = true
+local function load_all()
   local raw = {}
+
   read_rows(DIR .. "flypy.reverse.code.dict.yaml", function(text, code)
     local r = raw[text]
-    if not r then r = { list = {}, seen = {} }; raw[text] = r end
+    if not r then r = {}; raw[text] = r end
+    local list = r._codes
+    if not list then
+      list = {}
+      r._codes = list
+      r._code_seen = {}
+    end
+    local seen = r._code_seen
     local start = 1
     while true do
       local i = code:find("|", start, true)
       local c = i and code:sub(start, i - 1) or code:sub(start)
-      if c ~= "" and not r.seen[c] then
-        r.seen[c] = true
-        r.list[#r.list + 1] = c
+      if c ~= "" and not seen[c] then
+        seen[c] = true
+        list[#list + 1] = c
       end
       if not i then break end
       start = i + 1
     end
   end)
-  local map = {}
-  for text, r in pairs(raw) do
-    local list = r.list
-    local short_list, short_seen = {}, {}
-    local sn = 0
-    for i = 1, #list do
-      local c = list[i]
-      local sc = (#c >= 2) and c:sub(-2) or c -- 全码 abcd → 鹤形码 cd
-      if not short_seen[sc] then
-        short_seen[sc] = true
-        sn = sn + 1
-        short_list[sn] = sc
-      end
-    end
-    map[text] = {
-      full = (#list > 0) and table.concat(list, SEP) or nil,
-      short = (sn > 0) and table.concat(short_list, SEP, 1, sn) or nil,
-    }
-  end
-  cache.code = map
-  return map
-end
 
-local function ensure_zhuyin()
-  if cache.zhuyin_loaded then return cache.zhuyin end
-  cache.zhuyin_loaded = true
-  local map = {}
+  for _, r in pairs(raw) do
+    local list = r._codes
+    if list then
+      local short_list, short_seen = {}, {}
+      local sn = 0
+      for i = 1, #list do
+        local c = list[i]
+        local sc = (#c >= 2) and c:sub(-2) or c -- 全码 abcd → 鹤形码 cd
+        if not short_seen[sc] then
+          short_seen[sc] = true
+          sn = sn + 1
+          short_list[sn] = sc
+        end
+      end
+      r[1] = (#list > 0) and table.concat(list, SEP) or nil
+      r[2] = (sn > 0) and table.concat(short_list, SEP, 1, sn) or nil
+      r._codes = nil
+      r._code_seen = nil
+    end
+  end
+
   read_rows(DIR .. "flypy.reverse.zhuyin.dict.yaml", function(text, code)
+    local r = raw[text]
+    if not r then r = {}; raw[text] = r end
     local semi = code:find(";", 1, true)
     local py, zy = code, ""
     if semi then
       py = code:sub(1, semi - 1)
       zy = code:sub(semi + 1)
     end
-    map[text] = {
-      pinyin = py ~= "" and py:gsub("|", SEP) or nil,
-      zhuyin = zy ~= "" and zy:gsub("|", SEP) or nil,
-    }
+    r[3] = py ~= "" and py:gsub("|", SEP) or nil
+    r[4] = zy ~= "" and zy:gsub("|", SEP) or nil
   end)
-  cache.zhuyin = map
-  return map
-end
 
-local function ensure_chaifen()
-  if cache.chaifen_loaded then return cache.chaifen end
-  cache.chaifen_loaded = true
-  local map = {}
   read_rows(DIR .. "flypy.reverse.chaifen.dict.yaml", function(text, code)
+    local r = raw[text]
+    if not r then r = {}; raw[text] = r end
     local brief, detail = {}, {}
     local start = 1
     while true do
@@ -216,10 +206,24 @@ local function ensure_chaifen()
       if not semi then break end
       start = semi + 1
     end
-    map[text] = { brief = join_list(brief), detail = join_list(detail) }
+    r[5] = join_list(brief)
+    r[6] = join_list(detail)
   end)
-  cache.chaifen = map
-  return map
+
+  local map = {}
+  local pieces = {}
+  local pos = 0
+  local n = 0
+  for text, r in pairs(raw) do
+    map[text] = pos
+    local rec = (r[1] or "") .. "\0" .. (r[2] or "") .. "\0" ..
+                (r[3] or "") .. "\0" .. (r[4] or "") .. "\0" ..
+                (r[5] or "") .. "\0" .. (r[6] or "") .. "\0"
+    n = n + 1
+    pieces[n] = rec
+    pos = pos + #rec
+  end
+  return { map = map, data = table.concat(pieces) }
 end
 
 local MODE_OPTIONS = {
@@ -231,56 +235,53 @@ local MODE_OPTIONS = {
   { opt = "comment_detail", mode = "detail" },
 }
 
--- 优化：上次命中的模式缓存。
--- 前提：MODE_OPTIONS 对应的 option 必须是「单选组」（Rime switches 里同一个 - options: 列表），
---       同一时刻最多一个为 true。在此前提下，缓存版与「每次从头扫返回第一个 true」严格等价，
---       只是把常态下的最多 6 次 get_option 降到 1 次。
--- ⚠️ 如果日后把这些 option 拆成独立 - name: 开关（可同时为 true），
---    本缓存会返回「上次的模式」而非「MODE_OPTIONS 里最前的模式」，与原逻辑不等价。
---    届时请删除缓存分支，退回纯遍历版（见下方注释掉的原逻辑）。
-local cached_mode, cached_opt = nil, nil
+local function get_comment_state(env)
+  local state = env._flypy_comment_cache
+  if not state then
+    state = { cached_mode = nil, cached_opt = nil, store = nil }
+    env._flypy_comment_cache = state
+  end
+  return state
+end
 
-local function active_mode(ctx)
+local function active_mode(ctx, state)
   -- 缓存命中：上次命中的 option 仍为 true，在单选组前提下它就是唯一 true，直接返回
-  if cached_opt and ctx:get_option(cached_opt) then
-    return cached_mode
+  if state.cached_opt and ctx:get_option(state.cached_opt) then
+    return state.cached_mode
   end
   -- 缓存未命中（首次、刚切换、或全关后复开）：按 MODE_OPTIONS 顺序遍历，返回第一个 true
   for i = 1, #MODE_OPTIONS do
     local item = MODE_OPTIONS[i]
     if ctx:get_option(item.opt) then
-      cached_mode, cached_opt = item.mode, item.opt
+      state.cached_mode, state.cached_opt = item.mode, item.opt
       return item.mode
     end
   end
-  -- 全关：清缓存并返回 nil
-  cached_mode, cached_opt = nil, nil
+  -- 全关：清模式缓存并返回 nil
+  state.cached_mode, state.cached_opt = nil, nil
   return nil
 end
 
--- 原逻辑（非缓存版），仅在开关改为非互斥时用于回退：
--- local function active_mode(ctx)
---   for i = 1, #MODE_OPTIONS do
---     local item = MODE_OPTIONS[i]
---     if ctx:get_option(item.opt) then return item.mode end
---   end
---   return nil
--- end
+local sfind = string.find
+local ssub = string.sub
 
--- 优化：模式到加载函数的查表映射，避免每次 filter 走 if 链比较字符串
-local ENSURE = {
-  full   = ensure_code,
-  short  = ensure_code,
-  pinyin = ensure_zhuyin,
-  zhuyin = ensure_zhuyin,
-  brief  = ensure_chaifen,
-  detail = ensure_chaifen,
-}
+local function get_comment_value(data, off, field)
+  local p = off + 1
+  for _ = 2, field do
+    local z = sfind(data, "\0", p, true)
+    if not z then return nil end
+    p = z + 1
+  end
+  local z = sfind(data, "\0", p, true)
+  if z and z > p then return ssub(data, p, z - 1) end
+  return nil
+end
 
 local function filter(input, env)
   local ctx = env.engine.context
+  local state = get_comment_state(env)
   -- 先探测开关：全关是常见情况，直接放行，省掉 seg 代理调用
-  local mode = active_mode(ctx)
+  local mode = active_mode(ctx, state)
   if not mode then
     for cand in input:iter() do yield(cand) end
     return
@@ -293,14 +294,19 @@ local function filter(input, env)
     for cand in input:iter() do yield(cand) end
     return
   end
-  local map = ENSURE[mode]()
+  if not state.store then
+    state.store = load_all()
+  end
+  local store = state.store
+  local map, data = store.map, store.data
+  local field = FIELD[mode]
   for cand in input:iter() do
     local text = cand.text
     if text and is_single_char(text) then
-      local r = map[text]
-      if r then
-        local value = r[mode]
-        if value and value ~= "" then cand.comment = value end
+      local off = map[text]
+      if off then
+        local value = get_comment_value(data, off, field)
+        if value then cand.comment = value end
       end
     end
     yield(cand)

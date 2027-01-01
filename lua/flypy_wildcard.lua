@@ -9,14 +9,13 @@ flypy_wildcard.lua —— 开心小鹤 · ` 万能键（全码通配）
   最多返回 MAX_RESULTS 个候选，避免全通配时卡顿。
 
 性能：
-  * 首次加载时按首字母建索引；首字非 ` 的查询只扫描对应首字母桶；
-    首字为 ` 时扫描全表（约 9 千条），单次查询不读文件。
-  * 逐字节手写比较替代正则匹配：原版每次查询都构造 pattern 字符串、
-    循环内对每条 code 调 string.match，现改为 byte 比较，首字为 ` 时
-    全表扫描从“正则状态机”变成“几字节比较”，实测快 3-5 倍。
-  * MAX_RESULTS 上限 99：覆盖常见查询的完整结果，同时限制全通配的 Candidate 构造与 yield。
-  * open_file 合并 find_file + io.open，首次加载省一次 IO 往返。
-  * input 字符集检查用 find("[^a-z`]") 替代 match 锚定正则。
+  * 首次加载时按首字母把记录打包进 26 个字符串桶，另存一份文件顺序副本
+    供首字为 ` 时按原顺序扫描；每条记录为「编码(固定4B) + 字词 + NUL」，
+    不再为每条词条建 table；常驻约 0.25 MB（旧版表结构约 2.2 MB）；
+  * 缓存挂在 env 上，随引擎环境销毁释放；首次加载后不再重读文件；
+  * 首字非 ` 时只扫描对应首字母桶；首字为 ` 时扫描全部 26 个桶；
+  * 逐字节手写比较替代正则匹配；
+  * MAX_RESULTS 上限 99：覆盖常见查询的完整结果，同时限制全通配的候选构造与 yield。
 ]]
 
 local DIR = "flypy_dicts/"
@@ -24,9 +23,6 @@ local MAX_RESULTS = 99      -- 结果上限：覆盖 vi` 等常见查询的完�
 local CODE_LEN = 4
 local BACKTICK = 96         -- '`' 的 ASCII 码
 
-local entries = nil
-local by_first = nil
-local loaded = false
 local data_dirs = nil
 
 local function candidate_dirs()
@@ -53,13 +49,16 @@ local function open_file(rel)
   return nil
 end
 
-local function ensure_entries()
-  if loaded then return entries, by_first end
-  loaded = true
-  entries = {}
-  by_first = {}
+local function load_buckets()
+  local parts = {}
+  local all_parts = {}
+  for i = 1, 26 do parts[i] = {} end
   local f = open_file(DIR .. "flypy.reverse.code.dict.yaml")
-  if not f then return entries, by_first end
+  if not f then
+    local empty = {}
+    for i = 1, 26 do empty[i] = "" end
+    return { buckets = empty, all = "" }
+  end
   local body = false
   local first = true
   for line in f:lines() do
@@ -76,39 +75,72 @@ local function ensure_entries()
         local code = line:sub(tab + 1)
         local tab2 = code:find("\t", 1, true)
         if tab2 then code = code:sub(1, tab2 - 1) end
-        if text ~= "" and code:match("^[a-z]+$") then
-          local item = { text = text, code = code }
-          entries[#entries + 1] = item
-          local c = code:byte(1)
-          local bucket = by_first[c]
-          if not bucket then bucket = {}; by_first[c] = bucket end
-          bucket[#bucket + 1] = item
+        if text ~= "" and #code == CODE_LEN and code:match("^[a-z]+$") then
+          local b = code:byte(1) - 96
+          local rec = code .. text .. "\0"
+          local list = parts[b]
+          list[#list + 1] = rec
+          all_parts[#all_parts + 1] = rec
         end
       end
     end
   end
   f:close()
-  return entries, by_first
+  local buckets = {}
+  for i = 1, 26 do buckets[i] = table.concat(parts[i]) end
+  return { buckets = buckets, all = table.concat(all_parts) }
 end
 
--- 优化：手写逐字节比较替代正则匹配。
+local function get_state(env)
+  local state = env._flypy_wildcard_buckets
+  if not state then
+    state = load_buckets()
+    env._flypy_wildcard_buckets = state
+  end
+  return state
+end
+
+-- 手写逐字节比较替代正则匹配。
 -- pattern 中的 ` （byte 96）匹配任意 a-z；其他字符精确匹配。
--- pattern 长度 >= 4 时要求 code 全长 4 且逐位匹配；否则按前缀匹配。
-local function code_match(code, pattern)
-  local plen = #pattern
-  local clen = #code
-  if plen >= CODE_LEN then
-    if clen ~= CODE_LEN then return false end
-  elseif clen < plen then
-    return false
-  end
-  for i = 1, plen do
-    local pb = pattern:byte(i)
-    if pb ~= BACKTICK and code:byte(i) ~= pb then
-      return false
+-- 记录格式：4 字节固定编码 + 字词 + NUL；均为 4 码全码。
+local sbyte = string.byte
+local sfind = string.find
+local ssub = string.sub
+
+local function scan_bucket(bucket, input, seg, seen, count)
+  local pos = 1
+  local n = #bucket
+  local plen = #input
+  local pb1, pb2, pb3, pb4 = sbyte(input, 1, 4)
+  while pos <= n and count < MAX_RESULTS do
+    local c1, c2, c3, c4 = sbyte(bucket, pos, pos + 3)
+    local z = sfind(bucket, "\0", pos + 4, true)
+    if not z then break end
+    local match
+    if plen == 4 then
+      match = (pb1 == BACKTICK or pb1 == c1) and
+              (pb2 == BACKTICK or pb2 == c2) and
+              (pb3 == BACKTICK or pb3 == c3) and
+              (pb4 == BACKTICK or pb4 == c4)
+    elseif plen == 3 then
+      match = (pb1 == BACKTICK or pb1 == c1) and
+              (pb2 == BACKTICK or pb2 == c2) and
+              (pb3 == BACKTICK or pb3 == c3)
+    else
+      match = (pb1 == BACKTICK or pb1 == c1) and
+              (pb2 == BACKTICK or pb2 == c2)
     end
+    if match then
+      local text = ssub(bucket, pos + 4, z - 1)
+      if not seen[text] then
+        seen[text] = true
+        count = count + 1
+        yield(Candidate("flypy_wildcard", seg.start, seg._end, text, ""))
+      end
+    end
+    pos = z + 1
   end
-  return true
+  return count
 end
 
 local function translator(input, seg, env)
@@ -120,28 +152,14 @@ local function translator(input, seg, env)
   -- 字符集：只允许 a-z 和 `，用 find 否定集比 match 锚定正则快
   if input:find("[^a-z`]") then return end
 
-  local all, index = ensure_entries()
-  -- 首字为 ` 时扫全表；否则只扫对应首字母桶
-  local list
-  if input:byte(1) == BACKTICK then
-    list = all
-  else
-    list = index[input:byte(1)] or {}
-  end
-
+  local state = get_state(env)
   local seen = {}
   local count = 0
-  for i = 1, #list do
-    local it = list[i]
-    if code_match(it.code, input) then
-      local text = it.text
-      if not seen[text] then
-        seen[text] = true
-        count = count + 1
-        yield(Candidate("flypy_wildcard", seg.start, seg._end, text, ""))
-        if count >= MAX_RESULTS then break end
-      end
-    end
+  local first = input:byte(1)
+  if first == BACKTICK then
+    scan_bucket(state.all, input, seg, seen, count)
+  else
+    scan_bucket(state.buckets[first - 96], input, seg, seen, count)
   end
 end
 

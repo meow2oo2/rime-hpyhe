@@ -37,6 +37,7 @@ rsync -a \
   --exclude='/Makefile' \
   --exclude='/scripts/' \
   --exclude='/dist/' \
+  --exclude='/docs/' \
   --exclude='build/' \
   --exclude='sync/' \
   --exclude='snapshots/' \
@@ -48,6 +49,7 @@ rsync -a \
   --exclude='*.userdb' \
   --exclude='*.userdb.*' \
   --exclude='*.log' \
+  --exclude='*.pid' \
   "$ROOT_DIR/" "$STAGE_DIR/"
 
 # 防呆：确认核心方案文件确实进入了发布包
@@ -57,6 +59,25 @@ for required in flypy.schema.yaml default.custom.yaml opencc/s2t.json; do
     exit 1
   fi
 done
+
+# 防呆：确认没有混入本地杂项、用户配置和构建产物
+for forbidden in gh-refresh.pid installation.yaml user.yaml dist build sync snapshots; do
+  if [[ -e "$STAGE_DIR/$forbidden" ]]; then
+    echo "错误: 打包目录混入不应发布的文件 $forbidden" >&2
+    exit 1
+  fi
+done
+
+if find "$STAGE_DIR" -type f \( -name '*.userdb' -o -name '*.userdb.*' -o -name '*.log' -o -name '*.pid' \) | grep -q .; then
+  echo "错误: 打包目录混入用户数据或日志文件" >&2
+  exit 1
+fi
+
+unexpected_md="$(cd "$STAGE_DIR" && find . -type f -name '*.md' ! -path './README.md' ! -path './CHANGELOG.md' -print)"
+if [[ -n "$unexpected_md" ]]; then
+  echo "错误: 打包目录只应包含 README.md 和 CHANGELOG.md，发现: $unexpected_md" >&2
+  exit 1
+fi
 
 (
   cd "$STAGE_PARENT"

@@ -39,17 +39,41 @@ jobs:
           path: dist/${{ env.PACKAGE_NAME }}.zip
           if-no-files-found: error
 
+      - name: Generate release notes
+        run: |
+          set -euo pipefail
+          {
+            echo "## 本次更新"
+            echo
+            echo "- 日期：$(TZ=Asia/Shanghai date +%F)"
+            echo "- 提交：\`${GITHUB_SHA:0:7}\`"
+            echo "- 打包检查：\`make build\` 与发布包内容检查通过"
+            echo "- 说明文档：[docs/flypy-rules.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/docs/flypy-rules.md)"
+            echo
+            awk '
+              /^## / {
+                if (seen) exit
+                seen = 1
+              }
+              seen { print }
+            ' CHANGELOG.md
+            echo
+            echo "发布包内包含 \`README.md\` 与 \`CHANGELOG.md\`。"
+          } > "$RUNNER_TEMP/release-notes.md"
+
       - name: Publish GitHub Release asset
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           ZIP_FILE="dist/${PACKAGE_NAME}.zip"
+          NOTES_FILE="${RUNNER_TEMP}/release-notes.md"
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
             gh release upload "${RELEASE_TAG}" "${ZIP_FILE}" --clobber
+            gh release edit "${RELEASE_TAG}" --title "${RELEASE_TAG}" --notes-file "${NOTES_FILE}"
           else
             gh release create "${RELEASE_TAG}" "${ZIP_FILE}" \
               --title "${RELEASE_TAG}" \
               --target "${GITHUB_SHA}" \
-              --generate-notes
+              --notes-file "${NOTES_FILE}"
           fi

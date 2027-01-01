@@ -48,6 +48,7 @@ engine:
     - ascii_composer
     - recognizer
     - lua_processor@*flypy_delete*P                # Ctrl+Delete 把高亮候选写入删除表
+    - lua_processor@*flypy_tab_comment*P           # Tab 上屏当前候选注释，无注释放行
     - key_binder
     - speller
     - punctuator

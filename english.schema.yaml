@@ -25,6 +25,7 @@ engine:
     - lua_processor@*word_autocaps*processor   # 必须在 ascii_composer / speller 之前
     - ascii_composer
     - recognizer
+    - lua_processor@*flypy_tab_comment*P      # Tab 上屏当前候选注释，无注释放行
     - key_binder
     - speller
     - punctuator

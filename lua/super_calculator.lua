@@ -114,7 +114,10 @@ function T.init(env)
     env.name_space = env.name_space:gsub('^*', '')
     local _calc_pat = config:get_string("recognizer/patterns/calculator") or nil
     T.prefix = _calc_pat and _calc_pat:match("%^.?([a-zA-Z/=]+).*") or "V"
+    T.prefix_len = #T.prefix
+    T.prefix_first = string.byte(T.prefix, 1)
     T.tips = config:get_string("calculator/tips") or "计算器"
+    env._composition = env.engine.context.composition
 end
 
 local function startsWith(str, start)
@@ -3352,10 +3355,16 @@ local function execute_function_call(input, seg, func_name, params, env)
 end
 
 function T.func(input, seg, env)
-    local composition = env.engine.context.composition
+    local composition = env._composition or env.engine.context.composition
     if composition:empty() then return end
     local segment = composition:back()
-    if startsWith(input, T.prefix) or (seg:has_tag("calculator")) then
+    local matched = false
+    if string.byte(input, 1) == T.prefix_first then
+        if T.prefix_len == 1 or string.sub(input, 1, T.prefix_len) == T.prefix then
+            matched = true
+        end
+    end
+    if matched or (segment:has_tag("calculator")) then
         segment.prompt = "〔" .. T.tips .. "〕"
         segment.tags = segment.tags + Set({ "calculator" })
         -- 提取算式

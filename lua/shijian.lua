@@ -2465,12 +2465,42 @@ end
 ---@param seg Segment
 ---@param env Env
 local function translator(input, seg, env)
+    local first_byte = string.byte(input, 1)
+    local prefix_map = env._shijian_prefix_map
+    if prefix_map == nil then
+        local cfg = env.engine.schema.config:get_list("key_binder/shijian_keys")
+        if not cfg then
+            env._shijian_prefix_map = false
+            prefix_map = false
+        else
+            prefix_map = {}
+            for i = 0, cfg.size - 1 do
+                local v = cfg:get_value_at(i).value
+                local first = v and string.byte(v, 1)
+                if first then
+                    local bucket = prefix_map[first]
+                    if not bucket then
+                        bucket = {}
+                        prefix_map[first] = bucket
+                    end
+                    bucket[#bucket + 1] = { value = v, len = #v }
+                end
+            end
+            env._shijian_prefix_map = prefix_map
+        end
+    end
+    local bucket = prefix_map and prefix_map[first_byte] or nil
+    local is_n = first_byte == 78 -- "N"
+    if not is_n and not bucket then
+        return
+    end
+
     local engine  = env.engine
     local context = engine.context
     local config  = engine.schema.config
     local segment = context.composition:back()
     -- 你的 translator 主体里（只贴 N 分支及其结构）
-    if input:sub(1, 1) == "N" then
+    if is_n then
         local n   = input:sub(2)
         local len = #n
         local only_digits = (n:match("^%d*$") ~= nil)
@@ -2583,20 +2613,17 @@ local function translator(input, seg, env)
     end
 
     -- 以下为需要通过 shijian_keys 触发的功能
-    local shijian_keys_config = config:get_list("key_binder/shijian_keys")
+    if not bucket then
+        return
+    end
     local is_sijian_input = false
     local command = ""
 
-    if not shijian_keys_config then
-        return
-    end
-
-    for i = 0, shijian_keys_config.size - 1 do
-        local key = shijian_keys_config:get_value_at(i).value
-        local key_length = string.len(key)
-        if string.sub(input, 1, key_length) == key then
+    for i = 1, #bucket do
+        local item = bucket[i]
+        if item.len == 1 or string.sub(input, 1, item.len) == item.value then
             is_sijian_input = true
-            command = string.sub(input, key_length + 1)
+            command = string.sub(input, item.len + 1)
             break
         end
     end

@@ -158,6 +158,18 @@ local function hotkey_of(env)
   return DEFAULT_HOTKEY
 end
 
+local function parse_hotkey(spec)
+  local ok, ke = pcall(function() return KeyEvent(spec) end)
+  if not ok or not ke then return nil end
+  return {
+    keycode = ke.keycode,
+    shift = ke:shift(),
+    ctrl = ke:ctrl(),
+    alt = ke:alt(),
+    super = ke:super(),
+  }
+end
+
 local function ensure_newline(path)
   local f = io.open(path, "r")
   if not f then return end
@@ -201,7 +213,8 @@ local function append_rule(text, code)
 end
 
 function M.P.init(env)
-  M.env_hotkey = hotkey_of(env)
+  env._hotkey = parse_hotkey(hotkey_of(env)) or parse_hotkey(DEFAULT_HOTKEY)
+  env._hotkey_kc = env._hotkey and env._hotkey.keycode
   env.last_commit_text = nil
   reload()
 
@@ -223,11 +236,14 @@ function M.P.fini(env)
 end
 
 function M.P.func(key, env)
+  if key.keycode ~= env._hotkey_kc then return 2 end
+  local hk = env._hotkey
+  if not hk then return 2 end
+  if key:release() or key:shift() ~= hk.shift or key:ctrl() ~= hk.ctrl or
+     key:alt() ~= hk.alt or key:super() ~= hk.super then
+    return 2
+  end
   local ctx = env.engine.context
-  local repr = key:repr()
-  local hk = M.env_hotkey or hotkey_of(env)
-
-  if repr ~= hk then return 2 end
 
   -- 分流一：组词中 → 上屏前删除高亮候选
   if ctx:is_composing() then

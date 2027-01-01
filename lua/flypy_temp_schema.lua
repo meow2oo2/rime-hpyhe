@@ -32,7 +32,7 @@ flypy_temp_schema.lua —— 以常驻 flypy 为根的临时中英文切换（/e
 
 性能：
   * 无模块级状态，无表分配，不碰 context 直到按到 n
-  * 非 n 按键只做一次 release + repr 判断后立即 kNoop
+  * 非 n 按键只做一次 keycode 整型比较后立即 kNoop
   * 命中才读 user.yaml、切换、写 persisted 恢复点
   * 跨方案只复用 user.yaml 的 var/previously_selected_schema 单字符串：
     覆盖式写入、值相同跳过 save_to_file，反复切换不叠加任何状态
@@ -48,8 +48,6 @@ local M = {}
 local EN = "english"
 local FPY = "flypy"
 local PY = "pinyin"
-
-local S_N = "n"
 
 local PREV_KEY = "var/previously_selected_schema"
 
@@ -124,10 +122,11 @@ local function make_processor()
   local t = {}
 
   function t.func(key, env)
-    if key:release() then return 2 end
-
-    -- 非 n 按键直接放行，不碰 context、不消费任何按键
-    if key:repr() ~= S_N then return 2 end
+    local kc = key.keycode
+    if kc ~= 0x006e and kc ~= 0x004e then return 2 end   -- n 或 CapsLock 下的 N
+    if key:release() or key:shift() or key:ctrl() or key:alt() or key:super() then
+      return 2
+    end
 
     local context = env.engine.context
     if not context:is_composing() then return 2 end

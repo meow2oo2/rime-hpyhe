@@ -526,19 +526,28 @@ local function build_number_candidates(text)
     return candidates
 end
 
-local function get_number_trigger(env)
-    if env.number_trigger ~= nil then
-        return env.number_trigger
-    end
-
+local function load_number_trigger(env)
     local pattern = env.engine.schema.config:get_string("recognizer/patterns/number")
-    env.number_trigger = pattern and pattern:sub(2, 2) or ""
-    return env.number_trigger
+    local trigger = pattern and pattern:sub(2, 2) or ""
+    env.number_trigger = trigger
+    env.number_trigger_byte = #trigger == 1 and string.byte(trigger) or nil
+    return trigger
 end
 
 local function number_conversion(input, seg, env)
-    local trigger = get_number_trigger(env)
-    if trigger == "" or input:sub(1, 1) ~= trigger then
+    local trigger = env.number_trigger
+    if trigger == nil then
+        trigger = load_number_trigger(env)
+    end
+    if trigger == "" then
+        return
+    end
+    local trigger_byte = env.number_trigger_byte
+    if trigger_byte then
+        if string.byte(input, 1) ~= trigger_byte then
+            return
+        end
+    elseif input:sub(1, 1) ~= trigger then
         return
     end
 

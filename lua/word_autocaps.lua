@@ -22,19 +22,26 @@ local M = {}
 
 local PROP = "word_autocaps"   -- "" 无 / "1" 首字母大写 / "2" 前两位大写转全大写
 
-local function upper_letter(repr)
-  local c = repr:match("^([A-Z])$")
-  if c then return c end
-  c = repr:match("^Shift%+([A-Za-z])$")
-  if c then return c:upper() end
+local function upper_letter(key)
+  local kc = key.keycode
+  local mod = key.modifier
+  if kc >= 0x41 and kc <= 0x5a then
+    if mod == 0 or mod == 1 then return string.char(kc) end
+  elseif kc >= 0x61 and kc <= 0x7a then
+    if mod == 1 then return string.char(kc - 32) end
+  end
   return nil
 end
 
 -- processor：拦截大写字母，转小写送入拼写输入，并记录大写模式
 function M.processor(key, env)
   if key:release() then return 2 end
-  local upper = upper_letter(key:repr())
-  local ctx = env.engine.context
+  local upper = upper_letter(key)
+  local ctx = env._ctx
+  if not ctx then
+    ctx = env.engine.context
+    env._ctx = ctx
+  end
 
   if not upper then
     -- 小写/其它键：仅当是词首且属性非空时清理上一个大写状态

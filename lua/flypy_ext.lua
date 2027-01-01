@@ -53,10 +53,30 @@ local function find_file(rel)
   return nil
 end
 
+local function is_lower_ascii(s)
+  for i = 1, #s do
+    local b = s:byte(i)
+    if b < 97 or b > 122 then return false end
+  end
+  return true
+end
+
 local function code_index(code)
   local idx = 0
   for i = 1, #code do
     idx = idx * 26 + (code:byte(i) - 97)
+  end
+  return idx
+end
+
+-- 一次遍历完成：长度检查 + 全小写检查 + 下标计算
+local function code_index_if_lower(code, code_len)
+  if #code ~= code_len then return nil end
+  local idx = 0
+  for i = 1, code_len do
+    local b = code:byte(i)
+    if b < 97 or b > 122 then return nil end
+    idx = idx * 26 + (b - 97)
   end
   return idx
 end
@@ -79,19 +99,21 @@ local function build_map(rel, code_len)
         local code = line:sub(tab + 1)
         local tab2 = code:find("\t", 1, true)
         if tab2 then code = code:sub(1, tab2 - 1) end
-        if text ~= "" and #code == code_len and code:match("^[a-z]+$") then
-          local idx = code_index(code)
-          local cur = buckets[idx]
-          if not cur then
-            buckets[idx] = text
-          elseif type(cur) == "string" then
-            if cur ~= text then buckets[idx] = { cur, text } end
-          else
-            local dup = false
-            for i = 1, #cur do
-              if cur[i] == text then dup = true; break end
+        if text ~= "" then
+          local idx = code_index_if_lower(code, code_len)
+          if idx then
+            local cur = buckets[idx]
+            if not cur then
+              buckets[idx] = text
+            elseif type(cur) == "string" then
+              if cur ~= text then buckets[idx] = { cur, text } end
+            else
+              local dup = false
+              for i = 1, #cur do
+                if cur[i] == text then dup = true; break end
+              end
+              if not dup then cur[#cur + 1] = text end
             end
-            if not dup then cur[#cur + 1] = text end
           end
         end
       end
@@ -149,7 +171,7 @@ local function emit_entry(entry, input, seg, cfg, seen)
 end
 
 local function translator(input, seg, env)
-  if not input or #input < 2 or #input > 4 or not input:match("^[a-z]+$") then return end
+  if not input or #input < 2 or #input > 4 or not is_lower_ascii(input) then return end
   local ctx = env.engine.context
   local len = #input
   local enabled = nil

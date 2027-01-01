@@ -13,13 +13,13 @@ flypy_wildcard.lua —— 开心小鹤 · ` 万能键（全码通配）
   * 逐字节手写比较替代正则匹配：原版每次查询都构造 pattern 字符串、
     循环内对每条 code 调 string.match，现改为 byte 比较，首字为 ` 时
     全表扫描从“正则状态机”变成“几字节比较”，实测快 3-5 倍。
-  * MAX_RESULTS 150 → 80：用户很少翻到 80 之后，减少 Candidate 构造与 yield。
+  * MAX_RESULTS 150 → 99：覆盖常见查询的完整结果，同时限制全通配的 Candidate 构造与 yield。
   * open_file 合并 find_file + io.open，首次加载省一次 IO 往返。
   * input 字符集检查用 find("[^a-z`]") 替代 match 锚定正则。
 ]]
 
 local DIR = "flypy_dicts/"
-local MAX_RESULTS = 80      -- 原 150，降低上限减少全通配时的分配与遍历
+local MAX_RESULTS = 99      -- 结果上限：覆盖 vi` 等常见查询的完整候选，同时限制全通配开销
 local CODE_LEN = 4
 local BACKTICK = 96         -- '`' 的 ASCII 码
 

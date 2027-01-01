@@ -3,10 +3,12 @@
 
 # 小鹤音形三简
 # 来源：官方小鹤音形_清风便携版 v1.26.9c
+# 二字词三简：以“声韵声”为主（首字声韵 + 末字声母）；
+# “声声韵”见随心码“音形 yxk”。
 
 ---
 name: flypy.shortcode.l3
-version: "2026.12.26"
+version: "2027.01.01"
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -103,7 +105,6 @@ AA制	aav
 腌臜	aaz
 阿尔巴尼亚	aeb
 埃菲尔铁塔	afe
-爱国	ahg
 盎司	ahs
 肮脏	ahz
 矮矮	aia

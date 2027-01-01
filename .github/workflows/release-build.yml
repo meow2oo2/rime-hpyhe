@@ -46,9 +46,9 @@ jobs:
             echo "## 本次更新"
             echo
             echo "- 日期：$(TZ=Asia/Shanghai date +%F)"
-            echo "- 提交：\`${GITHUB_SHA:0:7}\`"
+            echo "- 提交：[${GITHUB_SHA:0:7}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA})"
             echo "- 打包检查：\`make build\` 与发布包内容检查通过"
-            echo "- 说明文档：[docs/flypy-rules.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/docs/flypy-rules.md)"
+            echo "- 更新文档：[CHANGELOG.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/CHANGELOG.md)"
             echo
             awk '
               /^## / {
@@ -57,8 +57,6 @@ jobs:
               }
               seen { print }
             ' CHANGELOG.md
-            echo
-            echo "发布包内包含 \`README.md\` 与 \`CHANGELOG.md\`。"
           } > "$RUNNER_TEMP/release-notes.md"
 
       - name: Publish GitHub Release asset

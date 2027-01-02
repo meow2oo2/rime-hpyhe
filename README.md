@@ -50,8 +50,8 @@ auto_clear: max_length
 | `full_shape` | 半角 / 全角 | 全半角形态 |
 | `s2s` `s2t` `s2hk` `s2tw` | 简体 / 通繁 / 港繁 / 臺繁 | 简繁单选组 |
 | `comment_*` | 注释关 / 拼音 / 注音 / 全码 / 短码 / 简拆 / 细拆 | 注释单选组 |
-| `ext_full_code_chars` | 关 / 开 | 全码字 |
 | `ext_full_code_words` | 关 / 开 | 全码词 |
+| `ext_full_code_chars` | 关 / 开 | 全码字 |
 | `ext_rare_chars` | 关 / 开 | 生僻字 |
 | `ext_rare_ext` | 关 / 开 | 生僻字扩展 |
 | `eng_comment` | 无释义 / 释义 | 英文中文释义 |
@@ -81,8 +81,8 @@ auto_clear: max_length
 
 | 开关 | 词库文件 |
 |---|---|
-| `ext_full_code_chars` | `flypy_dicts/flypy.fullcode.char.dict.yaml` |
 | `ext_full_code_words` | `flypy_dicts/flypy.fullcode.words.dict.yaml` |
+| `ext_full_code_chars` | `flypy_dicts/flypy.fullcode.chars.dict.yaml` |
 | `ext_rare_chars` | `flypy_dicts/flypy.rare.dict.yaml` |
 | `ext_rare_ext` | `flypy_dicts/flypy.rare.ext.dict.yaml`，同时包含 `rare` 基础表 |
 

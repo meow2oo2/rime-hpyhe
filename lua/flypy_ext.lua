@@ -3,7 +3,7 @@
 flypy_ext.lua —— 开心小鹤 · 字词典扩展开关（4 个布尔开关）翻译器
 
 各开关可同时开启（默认全部关闭）：
-  ext_full_code_chars  → flypy_dicts/flypy.fullcode.char.dict.yaml  全码字
+  ext_full_code_chars  → flypy_dicts/flypy.fullcode.chars.dict.yaml 全码字
   ext_full_code_words  → flypy_dicts/flypy.fullcode.words.dict.yaml 全码词（已有简码）
   ext_rare_chars       → flypy_dicts/flypy.rare.dict.yaml            生僻字基础表
   ext_rare_ext         → flypy_dicts/flypy.rare.ext.dict.yaml        生僻字扩展，开启时自动包含基础表
@@ -24,7 +24,7 @@ flypy_ext.lua —— 开心小鹤 · 字词典扩展开关（4 个布尔开关�
 local DIR = "flypy_dicts/"
 local ORDER = {
   { option = "ext_full_code_words",  file = DIR .. "flypy.fullcode.words.dict.yaml",  quality = 0.8,  type = "ext_full_code_words",  len = 4 },
-  { option = "ext_full_code_chars",  file = DIR .. "flypy.fullcode.char.dict.yaml",   quality = 0.5,  type = "ext_full_code_chars",  len = 4 },
+  { option = "ext_full_code_chars",  file = DIR .. "flypy.fullcode.chars.dict.yaml",  quality = 0.5,  type = "ext_full_code_chars",  len = 4 },
   { option = "ext_rare_chars",       file = DIR .. "flypy.rare.dict.yaml",            quality = -1.0, type = "ext_rare_chars",       len = 4 },
   { option = "ext_rare_ext",         file = DIR .. "flypy.rare.ext.dict.yaml",        quality = -2.0, type = "ext_rare_ext",         len = 4 },
 }

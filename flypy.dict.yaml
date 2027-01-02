@@ -24,7 +24,7 @@ import_tables:
 
   # --- 字词典扩展表：保留导入项但保持注释，不参与主码表编译 ---
   # 运行时由 lua/flypy_ext.lua 按开关懒加载（ext_rare_ext 开启时同时加载 rare 基础表）：
-  # - flypy_dicts/flypy.fullcode.char # 全码字（ext_full_code_chars，约1650条）
+  # - flypy_dicts/flypy.fullcode.chars # 全码字（ext_full_code_chars，约1650条）
   # - flypy_dicts/flypy.fullcode.words # 全码词（ext_full_code_words，461 条）
   # - flypy_dicts/flypy.rare         # 生僻字基础表（ext_rare_chars，498 条）
   # - flypy_dicts/flypy.rare.ext     # 生僻字扩展（ext_rare_ext，自动包含基础表，41,610 条）

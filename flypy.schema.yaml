@@ -33,10 +33,10 @@ switches:
         - comment_detail
       states: [ 注释关, 拼音, 注音, 全码, 短码, 简拆, 细拆 ]
     # 字词典扩展（4 个独立开关，可同时开启）
-    - name: ext_full_code_chars
-      states: [ 全码字关, 全码字开 ]
     - name: ext_full_code_words
       states: [ 全码词关, 全码词开 ]
+    - name: ext_full_code_chars
+      states: [ 全码字关, 全码字开 ]
     - name: ext_rare_chars
       states: [ 生僻字关, 生僻字开 ]
     - name: ext_rare_ext

@@ -94,8 +94,8 @@
 
 | 开关 | 文件 | 作用 |
 |---|---|---|
-| `ext_full_code_chars` | `flypy.fullcode.char` | 全码字 |
 | `ext_full_code_words` | `flypy.fullcode.words` | 全码词，已有简码的全码词 |
+| `ext_full_code_chars` | `flypy.fullcode.chars` | 全码字 |
 | `ext_rare_chars` | `flypy.rare` | 生僻字 |
 | `ext_rare_ext` | `flypy.rare` + `flypy.rare.ext` | 生僻字扩展，含基础生僻字 |
 

@@ -26,8 +26,8 @@ patch:
     - comment_short
     - comment_brief
     - comment_detail
-    - ext_full_code_chars
     - ext_full_code_words
+    - ext_full_code_chars
     - ext_rare_chars
     - ext_rare_ext
   "ascii_composer/good_old_caps_lock": true

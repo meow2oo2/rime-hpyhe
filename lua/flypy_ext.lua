@@ -1,22 +1,23 @@
 -- @nullmeow 开心小鹤 https://github.com/nullmeow/rime-hpyhe
 --[[
-flypy_ext.lua —— 开心小鹤 · 字词典扩展开关（3 个独立布尔开关）翻译器
+flypy_ext.lua —— 开心小鹤 · 字词典扩展开关（3 个布尔开关）翻译器
 
-每个开关彼此独立，可同时开启（默认全部关闭）：
+各开关可同时开启（默认全部关闭）：
   ext_full_code_chars  → flypy_dicts/flypy.fullcode.dict.yaml    全码字
-  ext_rare_chars       → flypy_dicts/flypy.rare.dict.yaml         生僻字
-  ext_rare_ext         → flypy_dicts/flypy.rare.ext.dict.yaml     生僻字扩展
+  ext_rare_chars       → flypy_dicts/flypy.rare.dict.yaml         生僻字基础表
+  ext_rare_ext         → flypy_dicts/flypy.rare.ext.dict.yaml     生僻字扩展，开启时自动包含基础表
 
 实现说明：
   * 全部关闭时只做几个 option 检查就退出，不读文件、不建表；
   * 只处理纯小写字母输入，其他输入直接返回；
-  * 某开关开启后按固定码长（2 或 4）懒加载对应表；
+  * 按固定码长 4 懒加载对应表；
+  * 开启 ext_rare_ext 时同时加载 ext_rare_chars 的基础表；两个开关同开只加载、查询一次；
   * 缓存为紧凑索引：code → 整数下标哈希 + 单份字符串数据池，
     不再为每个编码建候选数组/table，全部开启后的 Lua 堆约 1.4 MB；
   * 紧凑索引挂在 env 上，随引擎环境销毁而释放；开关关闭不释放、重开零重建；
   * 后续查询 O(1)，多开关同时开启时按固定顺序合并并去重；
   * 只响应输入码完全相等的条目（与原 table_translator 精确查码一致）；
-  * 候选质量低于主码表：全码字 0.5，生僻字 -1，生僻字扩展 -2。
+  * 候选质量低于主码表：全码字 0.5，生僻字 -1，生僻字扩展 -2；仅开扩展时基础生僻字仍为 -1。
 ]]
 
 local DIR = "flypy_dicts/"
@@ -169,18 +170,19 @@ local function emit_entry(entry, input, seg, cfg, seen)
 end
 
 local function translator(input, seg, env)
-  if not input or #input < 2 or #input > 4 or not is_lower_ascii(input) then return end
+  -- 当前三张扩展表均为四码，其他码长直接退出
+  if not input or #input ~= 4 or not is_lower_ascii(input) then return end
+
   local ctx = env.engine.context
-  local len = #input
-  local enabled = nil
-  for i = 1, #ORDER do
-    local cfg = ORDER[i]
-    if cfg.len == len and ctx:get_option(cfg.option) then
-      if not enabled then enabled = {} end
-      enabled[#enabled + 1] = cfg
-    end
-  end
-  if not enabled then return end
+  local full_on = ctx:get_option("ext_full_code_chars")
+  local rare_on = ctx:get_option("ext_rare_chars")
+  local ext_on  = ctx:get_option("ext_rare_ext")
+  if not (full_on or rare_on or ext_on) then return end
+
+  local enabled = {}
+  if full_on then enabled[#enabled + 1] = ORDER[1] end
+  if rare_on or ext_on then enabled[#enabled + 1] = ORDER[2] end
+  if ext_on then enabled[#enabled + 1] = ORDER[3] end
 
   local maps = env._flypy_ext_maps
   if not maps then

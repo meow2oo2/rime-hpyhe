@@ -90,13 +90,13 @@
 
 一简、二简把同码的首选、次选、三选放在同一张表内，同码按原顺位排列；三简与全码则把首选、次选分表，三选统一放入预留的 `flypy.tertiary`。
 
-以下扩展表不参与主码表编译，由 `lua/flypy_ext.lua` 按独立开关懒加载：
+以下扩展表不参与主码表编译，由 `lua/flypy_ext.lua` 按开关懒加载；开启 `ext_rare_ext` 时会同时包含 `flypy.rare` 基础表，两个开关同开只加载一次：
 
 | 开关 | 文件 | 作用 |
 |---|---|---|
 | `ext_full_code_chars` | `flypy.fullcode` | 全码字 |
 | `ext_rare_chars` | `flypy.rare` | 生僻字 |
-| `ext_rare_ext` | `flypy.rare.ext` | 生僻字扩展 |
+| `ext_rare_ext` | `flypy.rare` + `flypy.rare.ext` | 生僻字扩展，含基础生僻字 |
 
 其他辅助表：
 

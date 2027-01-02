@@ -56,7 +56,7 @@ auto_clear: max_length
 | `eng_comment` | 无释义 / 释义 | 英文中文释义 |
 
 - 上述 `comment_*` 注释组为单选组。
-- 三个 `ext_*` 相互独立，可同时开启，对应词库首次开启时加载，之后常驻。
+- 三个 `ext_*` 可同时开启，对应词库首次开启时加载，之后常驻；开启 `ext_rare_ext` 会自动包含 `ext_rare_chars` 的基础生僻字，两者同开不重复加载。
 - `Tab` 有注释时上屏当前候选注释，无注释时保持原有按键行为。
 
 ## 三、注释开关
@@ -76,15 +76,15 @@ auto_clear: max_length
 
 ## 四、扩展词库
 
-`lua/flypy_ext.lua` 按开关首次开启时加载对应 `code → 字词` 表，加载后常驻，只响应完全匹配的编码，三个开关彼此独立：
+`lua/flypy_ext.lua` 按开关首次开启时加载对应 `code → 字词` 表，加载后常驻，只响应完全匹配的四码编码：
 
 | 开关 | 词库文件 |
 |---|---|
 | `ext_full_code_chars` | `flypy_dicts/flypy.fullcode.dict.yaml` |
 | `ext_rare_chars` | `flypy_dicts/flypy.rare.dict.yaml` |
-| `ext_rare_ext` | `flypy_dicts/flypy.rare.ext.dict.yaml` |
+| `ext_rare_ext` | `flypy_dicts/flypy.rare.ext.dict.yaml`，同时包含 `rare` 基础表 |
 
-候选质量：全码字 0.5、生僻字 -1、生僻字扩展 -2。
+候选质量：全码字 0.5、生僻字 -1、生僻字扩展 -2；仅开启 `ext_rare_ext` 时基础生僻字仍按 -1 计。
 
 ## 五、删除 / 屏蔽表
 

@@ -32,9 +32,11 @@ switches:
         - comment_brief
         - comment_detail
       states: [ 注释关, 拼音, 注音, 全码, 短码, 简拆, 细拆 ]
-    # 字词典扩展（3 个独立开关，可同时开启）
+    # 字词典扩展（4 个独立开关，可同时开启）
     - name: ext_full_code_chars
       states: [ 全码字关, 全码字开 ]
+    - name: ext_full_code_words
+      states: [ 全码词关, 全码词开 ]
     - name: ext_rare_chars
       states: [ 生僻字关, 生僻字开 ]
     - name: ext_rare_ext
@@ -67,7 +69,7 @@ engine:
     __include: shared:/engine_translators_common
     __append:
       - table_translator                             # 主码表 flypy.dict.yaml
-      - lua_translator@*flypy_ext                    # 可选扩展（3 个独立开关）
+      - lua_translator@*flypy_ext                    # 可选扩展（4 个独立开关）
       - reverse_lookup_translator@aux                # ok 拼音叠字
       - lua_translator@*flypy_lookup*parts           # ob+键位 部件部首表
       - lua_translator@*flypy_lookup*small           # oz+键位 小字字根表

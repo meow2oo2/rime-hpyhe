@@ -51,12 +51,13 @@ auto_clear: max_length
 | `s2s` `s2t` `s2hk` `s2tw` | 简体 / 通繁 / 港繁 / 臺繁 | 简繁单选组 |
 | `comment_*` | 注释关 / 拼音 / 注音 / 全码 / 短码 / 简拆 / 细拆 | 注释单选组 |
 | `ext_full_code_chars` | 关 / 开 | 全码字 |
+| `ext_full_code_words` | 关 / 开 | 全码词 |
 | `ext_rare_chars` | 关 / 开 | 生僻字 |
 | `ext_rare_ext` | 关 / 开 | 生僻字扩展 |
 | `eng_comment` | 无释义 / 释义 | 英文中文释义 |
 
 - 上述 `comment_*` 注释组为单选组。
-- 三个 `ext_*` 可同时开启，对应词库首次开启时加载，之后常驻；开启 `ext_rare_ext` 会自动包含 `ext_rare_chars` 的基础生僻字，两者同开不重复加载。
+- 四个 `ext_*` 可同时开启，对应词库首次开启时加载，之后常驻；开启 `ext_rare_ext` 会自动包含 `ext_rare_chars` 的基础生僻字，两者同开不重复加载。
 - `Tab` 有注释时上屏当前候选注释，无注释时保持原有按键行为。
 
 ## 三、注释开关
@@ -80,11 +81,12 @@ auto_clear: max_length
 
 | 开关 | 词库文件 |
 |---|---|
-| `ext_full_code_chars` | `flypy_dicts/flypy.fullcode.dict.yaml` |
+| `ext_full_code_chars` | `flypy_dicts/flypy.fullcode.char.dict.yaml` |
+| `ext_full_code_words` | `flypy_dicts/flypy.fullcode.words.dict.yaml` |
 | `ext_rare_chars` | `flypy_dicts/flypy.rare.dict.yaml` |
 | `ext_rare_ext` | `flypy_dicts/flypy.rare.ext.dict.yaml`，同时包含 `rare` 基础表 |
 
-候选质量：全码字 0.5、生僻字 -1、生僻字扩展 -2；仅开启 `ext_rare_ext` 时基础生僻字仍按 -1 计。
+候选质量：全码词 0.8、全码字 0.5、生僻字 -1、生僻字扩展 -2；仅开启 `ext_rare_ext` 时基础生僻字仍按 -1 计。
 
 ## 五、删除 / 屏蔽表
 

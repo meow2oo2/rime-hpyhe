@@ -94,7 +94,8 @@
 
 | 开关 | 文件 | 作用 |
 |---|---|---|
-| `ext_full_code_chars` | `flypy.fullcode` | 全码字 |
+| `ext_full_code_chars` | `flypy.fullcode.char` | 全码字 |
+| `ext_full_code_words` | `flypy.fullcode.words` | 全码词，已有简码的全码词 |
 | `ext_rare_chars` | `flypy.rare` | 生僻字 |
 | `ext_rare_ext` | `flypy.rare` + `flypy.rare.ext` | 生僻字扩展，含基础生僻字 |
 
@@ -111,7 +112,8 @@
 
 ## 同码与全码隐藏词
 
-- 四码简码词的全码按候选顺位归入 `flypy.primary`（首选）或 `flypy.secondary`（次选）；例如 `音形` 同时有随心码 `yxk` 和全码 `ybxk`。
+- 四码简码词的全码按候选顺位归入 `flypy.primary`（首选）或 `flypy.secondary`（次选）；例如 `暗示` 同时有三简 `anu` 和全码 `anui`。
+- 已有简码的 461 条全码词由 `ext_full_code_words` 控制，开启后参与全码查询；仅全码词独有的 `国情`、`回头一笑百媚生` 保留在 `flypy.secondary`。
 - 同一编码下，首选表排在次选表前面；三简首选、三简次选同理。原 `user.top` 固顶词已并入 `flypy.primary`，重复副本已删除。
 - 需要调整某个同码的首选顺序时，先确认词条所在表：
   - 同表同码：调整该码下的行顺序；

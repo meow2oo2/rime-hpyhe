@@ -1,6 +1,6 @@
 # Rime dictionary
 # encoding: utf-8
-# 非官方扩展码表
+# 全码推断/衍生码：根据规则推导出的编码，或保留官方去掉的码（四码）
 
 # 1. 字取首末
 # 取其首末两个字根（合法可取的小字字根或部件字根），孰大优先，无则取笔画
@@ -18,7 +18,7 @@
 # 以“廴 辶”为部首的字，首码先取
 # 例如：这，取辶文
 
-# 依据官方拆分规则做的合法码扩展 
+# 依据官方拆分规则做的合法码扩展
 # 例如：官方把「尢」形拆成「𠂇 乛」，这里承认「尢」小字。
 # 尤	yzyd	尢丶
 # 尪	whyw	尢王
@@ -29,12 +29,8 @@
 # 无	moay	一尢
 
 ---
-name: flypy.user.ext
-version: "2026.12.26"
+name: flypy.derived
+version: "2027.01.02"
 sort: original
-columns:
-  - text
-  - code
+use_preset_vocabulary: false
 ...
-
-

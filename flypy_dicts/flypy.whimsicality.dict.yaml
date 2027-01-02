@@ -3,36 +3,36 @@
 #
 # 小鹤音形随心码（分类词库：随心）
 # 来源：官方小鹤音形_清风便携版 v1.26.9c
-# 二字词随心码不按三简截取；普通三简为“声韵声”，此处“音形 yxk”为“声声韵”（首字声母 + 末字声韵）。
-
+# 二字词随心码不按三简截取；普通三简为“声韵声”，此处“音形 yxk”为“声声韵”（首字声韵 + 末字声韵）。
 ---
 name: flypy.whimsicality
-version: "2026.12.26"
+version: "2027.01.02"
 sort: original
+use_preset_vocabulary: false
 ...
 辨	bmld
 辫	bmls
-智	viud
-计	jiyd
-刻意	kyd
+词频	cpv
 单元	dye
+回改	hgj
+回忆	hyx
 觉得	jdi
+计	jiyd
 简洁	jjd
 精力	jlv
-基于	jya
+距离	jlw
 截至	jva
+基于	jya
+记忆	jyx
+刻意	kyd
+便宜	pyb
 梳理	ulw
-哲理	vlw
 事实	uub
 置顶	vdd
+指挥	vhf
+智	viud
+整句	vjb
+哲理	vlw
 指示	vue
 想想	xxm
 音形	yxk
-回忆	hyx
-记忆	jyx
-指挥	vhf
-距离	jlw
-整句	vjb
-便宜	pyb
-回改	hgj
-词频	cpv

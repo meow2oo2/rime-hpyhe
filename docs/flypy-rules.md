@@ -64,37 +64,39 @@
 - 例：`太晚 tdwj → tdw`
 - 例：`火灾 hozd → hoz`
 
-`flypy.shortcode.l3.dict.yaml` 中的二字词三简基本遵循这一规律。
+三简首选、三简次选表中的二字词三简基本遵循这一规律。
 
 随心码不按上述三简规则截取。`flypy.whimsicality` 共 26 条：4 条单字四码、22 条二字词三码；其中只有 `音形 yxk` 符合“声声韵”（首字声母 `y` + 末字声韵 `xk`，对应四码 `ybxk`），其余二字词是自定义短码（如 `刻意 kyd`、`觉得 jdi`），既非都是“声声韵”，也不都是“声韵声”。
 
 ## 词库分层
 
-主词典 `flypy.dict.yaml` 按以下顺序导入各词库；同一个编码下，排在前面的词库优先，同一词库内按自身排序或出现顺序排列。
+主词典 `flypy.dict.yaml` 按以下顺序导入各词库；同一个编码下，排在前面的词库优先，同一词库内按出现顺序排列。各表均为 `sort: original`，不写权重；表内按编码升序，同码内保持原候选顺位。
 
 | 顺序 | 文件 | 作用 |
 |---:|---|---|
-| 1 | `flypy.user.top` | 用户置顶覆盖层，优先级最高 |
-| 2 | `flypy.user` | 用户自用词 |
-| 3 | `flypy.primary` | 首选字词，主体词库 |
-| 4 | `flypy.secondary` | 次选字词 |
-| 5 | `flypy.whimsicality` | 随心码，自定义短码，不按三简截取 |
-| 6 | `flypy.off.table` | 表外字 |
-| 7 | `flypy.shortcode.sec.l1` | 一简次选 |
-| 8 | `flypy.user.ext` | 非官方扩展码预留表 |
-| 9 | `flypy.shortcode.l3` | 三简词 |
-| 10 | `flypy.full.code.words` | 已有短码的四码全码词，约 500 条 |
-| 11 | `flypy.symbols` | `;` 引导的快符 |
-| 12 | `flypy.emoji` | `;` 引导的表情 |
+| 1 | `flypy.user` | 用户自用词（暂空） |
+| 2 | `flypy.primary` | 全码首选，四码首选字词（含原用户置顶词） |
+| 3 | `flypy.secondary` | 全码次选，四码次选字词 |
+| 4 | `flypy.offtable` | 全码表外字，四码表外字 |
+| 5 | `flypy.derived` | 全码推断/衍生码，四码推导码或保留码（暂空） |
+| 6 | `flypy.short1` | 一简，一码首选、次选、三选字词 |
+| 7 | `flypy.short2` | 二简，二码首选、次选、三选字词（含原二简次选） |
+| 8 | `flypy.short3.primary` | 三简首选 |
+| 9 | `flypy.short3.secondary` | 三简次选 |
+| 10 | `flypy.tertiary` | 三简/全码三选（预留，暂空） |
+| 11 | `flypy.whimsicality` | 随心码，自定义短码，不按三简截取 |
+| 12 | `flypy.symbols` | `;` 引导的快符 |
+| 13 | `flypy.emoji` | `;` 引导的表情 |
+
+一简、二简把同码的首选、次选、三选放在同一张表内，同码按原顺位排列；三简与全码则把首选、次选分表，三选统一放入预留的 `flypy.tertiary`。
 
 以下扩展表不参与主码表编译，由 `lua/flypy_ext.lua` 按独立开关懒加载：
 
 | 开关 | 文件 | 作用 |
 |---|---|---|
-| `ext_shortcode_sec_l2` | `flypy.shortcode.sec.l2` | 二简次选 |
-| `ext_full_code_chars` | `flypy.full.code.chars` | 全码字 |
-| `ext_rare_chars` | `flypy.rare.chars` | 生僻字 |
-| `ext_rare_ext` | `flypy.rare.ext.chars` | 生僻字扩展 |
+| `ext_full_code_chars` | `flypy.fullcode` | 全码字 |
+| `ext_rare_chars` | `flypy.rare` | 生僻字 |
+| `ext_rare_ext` | `flypy.rare.ext` | 生僻字扩展 |
 
 其他辅助表：
 
@@ -109,12 +111,12 @@
 
 ## 同码与全码隐藏词
 
-- `flypy.primary` 在 `flypy.full.code.words` 之前导入，因此同一个四码下，`primary` 中的首选字词会排在 `full.code.words` 的对应词前面。
-- `flypy.full.code.words` 存放的是已有短码的词的四码全码，例如 `音形` 同时有随心码 `yxk` 和全码 `ybxk`。
-- 需要调整某个同码的首选顺序时，应先确认两个词条原本所在的词库：
-  - 同在 `primary`：调整 `primary` 中的先后顺序；
-  - 一个在 `primary`、一个在 `full.code.words` 或 `whimsicality`：按方案设计调整对应词库，或用 `user.top` 做显式覆盖；
-  - 不要只改一个词库而留下同一词条的重复记录。
+- 四码简码词的全码按候选顺位归入 `flypy.primary`（首选）或 `flypy.secondary`（次选）；例如 `音形` 同时有随心码 `yxk` 和全码 `ybxk`。
+- 同一编码下，首选表排在次选表前面；三简首选、三简次选同理。原 `user.top` 固顶词已并入 `flypy.primary`，重复副本已删除。
+- 需要调整某个同码的首选顺序时，先确认词条所在表：
+  - 同表同码：调整该码下的行顺序；
+  - 跨表：调整对应候选所在表，或按码长顺位改放对应表，不再通过独立的置顶表覆盖；
+  - 同一词条不要在多张表重复记录；“词 + 编码”重复会在整理时去重。
 
 ## 简繁与注释
 

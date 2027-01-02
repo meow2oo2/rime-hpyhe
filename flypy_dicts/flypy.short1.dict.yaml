@@ -1,0 +1,63 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 小鹤音形一简（一码首选、次选、三选字词，同码按原顺位）
+# 来源：官方小鹤音形_清风便携版 v1.26.9c
+---
+name: flypy.short1
+version: "2027.01.02"
+sort: original
+use_preset_vocabulary: false
+...
+啊	a
+安装	a
+不	b
+比较	b
+才	c
+词库	c
+的	d
+打	d
+二	e
+嗯嗯	e
+发	f
+非	f
+个	g
+管	g
+和	h
+化	h
+出	i
+初	i
+就	j
+见	j
+可	k
+块	k
+了	l
+理解	l
+没	m
+嘛	m
+你	n
+哪	n
+哦	o
+哦哦	o
+平	p
+皮肤	p
+去	q
+期	q
+人	r
+入	r
+三	s
+随	s
+他	t
+提供	t
+是	u
+时	u
+这	v
+之	v
+我	w
+位	w
+小	x
+性	x
+一	y
+又	y
+在	z
+子	z

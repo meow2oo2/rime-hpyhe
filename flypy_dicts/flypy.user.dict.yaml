@@ -5,9 +5,7 @@
 
 ---
 name: flypy.user
-version: "2026.12.26"
-sort: by_weight
+version: "2027.01.02"
+sort: original
 use_preset_vocabulary: false
 ...
-
-你好	nh

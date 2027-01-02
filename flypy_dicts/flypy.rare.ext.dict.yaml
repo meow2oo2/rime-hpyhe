@@ -6,8 +6,8 @@
 
 
 ---
-name: flypy.rare.ext.chars
-version: "2026.12.26"
+name: flypy.rare.ext
+version: "2027.01.02"
 sort: original
 ...
 
@@ -292,7 +292,6 @@ sort: original
 媼	aonm
 嫯	aofn
 岰	aoel
-嶅	aofe
 嶴	aope
 慠	aoxw
 扷	aofy
@@ -416,7 +415,6 @@ sort: original
 魞	baar
 鮁	baad
 鮊	baab
-鲌	baab
 鼥	bajd
 𠐌	barb
 𠛋	babd
@@ -522,7 +520,6 @@ sort: original
 岅	bjey
 怑	bjxb
 搫	bjvu
-攽	bjbw
 斒	bjwc
 朌	bjod
 瓪	bjwy
@@ -569,7 +566,6 @@ sort: original
 𨐦	bjli
 𨐱	bjlu
 𨐾	bjvu
-𨭉	bjwj
 𩔮	bjwb
 𩢔	bjmb
 𩭧	bjau
@@ -765,7 +761,6 @@ sort: original
 僃	bwry
 勃	bwul
 唄	bwkb
-孛	bwuz
 愂	bwux
 憊	bwrx
 揹	bwfo
@@ -775,34 +770,28 @@ sort: original
 桮	bwmk
 梖	bwmb
 棑	bwmf
-棓	bwmk
 牬	bwnp
 犕	bwny
 狽	bwqb
 珼	bwwb
-琲	bwwf
 盃	bwbm
 禙	bwpo
 箄	bwvu
 苝	bwcb
 藣	bwcb
 蛽	bwib
-褙	bwpo
 誖	bwwz
 諀	bwwu
 貝	bwob
 軰	bwli
 輩	bwfi
-邶	bwle
 郥	bwoe
 鄁	bwle
 鉳	bwjb
 鋇	bwjb
-鞁	bwgy
 鞞	bwgu
 骳	bwgy
 鵯	bwpn
-鹎	bwpn
 𠋭	bwrk
 𠐡	bwri
 𠢥	bwfl
@@ -1016,7 +1005,6 @@ sort: original
 佊	biry
 佛	birf
 偪	birt
-咇	bikb
 啚	bikk
 嗶	bikl
 堛	bitt
@@ -1047,7 +1035,6 @@ sort: original
 榌	bimd
 毞	bibm
 毴	bimf
-沘	bidb
 湢	bidt
 滭	bidl
 潷	bidy
@@ -1062,7 +1049,6 @@ sort: original
 疪	bibb
 痺	bibu
 皀	bibb
-皕	bibb
 睤	biol
 睥	biou
 祕	bipb
@@ -1085,27 +1071,19 @@ sort: original
 聛	bieu
 胇	biof
 腷	biot
-舭	bivb
-芘	bicb
-苾	bicb
-萆	bicu
 萞	bicb
 蓽	bicl
-薜	bicu
 蜌	biit
 螕	biib
 袐	biib
 襅	bipl
-襞	biuy
 襣	bipl
 詖	biwy
 豍	biau
 貏	bivu
 貱	bioy
-屄	biub
 賁	biub
 贔	biob
-跸	bizu
 蹕	bizl
 躃	bizu
 躄	biur
@@ -1125,7 +1103,6 @@ sort: original
 韠	bivl
 飶	birb
 饆	birl
-馝	bihb
 駜	bimb
 驆	biml
 髲	biay
@@ -1294,7 +1271,6 @@ sort: original
 疺	bmbf
 稨	bmhc
 窆	bmbf
-笾	bmvz
 箯	bmvg
 籓	bmvt
 籩	bmvz
@@ -1364,7 +1340,6 @@ sort: original
 𨐾	bmvu
 𨖠	bmzc
 𨖾	bmzx
-𨚕	bmse
 𨥧	bmjf
 𨧕	bmjk
 𨩫	bmjg
@@ -1392,7 +1367,6 @@ sort: original
 僄	bnrx
 墂	bntx
 嫑	bnbn
-幖	bnjx
 標	bnmx
 檦	bnmd
 淲	bndj
@@ -1422,7 +1396,6 @@ sort: original
 飊	bnhi
 飚	bnjh
 驫	bnmm
-骉	bnmm
 𠔂	bnlb
 𠚠	bnok
 𠬪	bnpy
@@ -1712,7 +1685,6 @@ sort: original
 榑	bomc
 檘	bomu
 殕	bodk
-浡	bodz
 淿	bodj
 溊	body
 煿	bohc
@@ -1736,7 +1708,6 @@ sort: original
 缽	bofb
 肑	boou
 胉	boob
-般	bovy
 艊	bovj
 苩	bocb
 萡	bocb
@@ -1888,7 +1859,6 @@ sort: original
 勏	bull
 吥	bukb
 咘	bukj
-埗	butp
 婄	bunk
 峬	buef
 庯	bugf
@@ -1900,7 +1870,6 @@ sort: original
 柨	bumj
 歨	buvr
 歩	buvu
-瓿	bulw
 箁	buvk
 篰	buve
 荹	bucp
@@ -2024,7 +1993,6 @@ sort: original
 㻮	cjwx
 㽩	cjtp
 㿊	cjbo
-䅟	cjhp
 䍼	cjyo
 䏼	cjog
 䑶	cjvo
@@ -2304,7 +2272,6 @@ sort: original
 摖	iafx
 査	iamq
 梌	iamh
-楂	iama
 疀	iavr
 秅	iahq
 紁	iayi
@@ -2353,7 +2320,6 @@ sort: original
 𥑥	iauu
 𥥸	iabh
 𥫢	iavi
-𥻗	iama
 𦉆	iafa
 𦑈	iaxr
 𦑣	iaxj
@@ -2462,7 +2428,6 @@ sort: original
 产	ijwi
 僝	ijrz
 儃	ijra
-刬	ijjd
 剗	ijgd
 剷	ijwd
 劖	ijdd
@@ -2485,7 +2450,6 @@ sort: original
 摻	ijfp
 攙	ijfd
 斺	ijfl
-梴	ijmz
 棎	ijmm
 欃	ijmd
 毚	ijdd
@@ -2516,7 +2480,6 @@ sort: original
 蟐	ijij
 蟬	ijil
 裧	ijph
-襜	ijpk
 覘	ijle
 誗	ijwd
 諂	ijwj
@@ -2895,11 +2858,8 @@ sort: original
 曟	ifon
 栕	ifmi
 桭	ifmn
-梣	ifmv
-榇	ifmm
 樄	ifmd
 櫬	ifme
-煁	ifhv
 爯	ifpr
 瘎	ifbv
 瘨	ifbb
@@ -3261,7 +3221,6 @@ sort: original
 鶗	iion
 鶙	iiwn
 鷘	iiun
-鸱	iidn
 麶	iild
 𪐑	iihd
 齒	iivk
@@ -3411,14 +3370,12 @@ sort: original
 徸	isil
 憃	isfx
 揰	isfv
-摏	isfj
 沖	isdv
 浺	isdv
 爞	ishi
 痋	isbi
 緟	isyv
 罿	issl
-艟	isvl
 蝩	isiv
 蟲	isii
 衝	isii
@@ -3533,7 +3490,6 @@ sort: original
 醜	izyg
 醻	izyc
 雔	izrf
-雠	izrf
 雦	izrf
 魗	izug
 鮘	izay
@@ -3626,11 +3582,8 @@ sort: original
 慉	iuxt
 摢	iufh
 敊	iuuy
-斶	iuji
 椘	iumv
-楮	iumo
 榋	iume
-樗	iumk
 橻	iumi
 檚	iumr
 櫉	iumc
@@ -4071,7 +4024,6 @@ sort: original
 甆	cibw
 皉	cibb
 礠	ciux
-粢	cidm
 絘	ciyr
 縒	ciyg
 茦	cicn
@@ -4407,7 +4359,6 @@ sort: original
 慛	cvxf
 椊	cvmu
 槯	cvmf
-毳	cvmm
 濢	cvdu
 焠	cvhu
 熣	cvhf
@@ -4780,7 +4731,6 @@ sort: original
 殫	djdl
 沊	djdu
 泹	djda
-澹	djdk
 燀	djhl
 狚	djqa
 玬	djwd
@@ -4792,7 +4742,6 @@ sort: original
 砃	djud
 禫	djpu
 窞	djbj
-箪	djvl
 簞	djvl
 紞	djyv
 繵	djya
@@ -4918,7 +4867,6 @@ sort: original
 瞊	dhok
 碭	dhow
 礑	dhot
-筜	dhve
 簜	dhvw
 簹	dhvt
 艡	dhvt
@@ -5183,7 +5131,6 @@ sort: original
 摕	difj
 敵	diww
 旳	diou
-杕	dimd
 枑	dimh
 枤	dimq
 梊	difm
@@ -5202,12 +5149,10 @@ sort: original
 碮	diur
 磾	diul
 祶	dipp
-禘	dipj
 秪	dihd
 篴	divz
 糴	dirf
 締	diyj
-羝	diyd
 聜	dieg
 肑	diou
 腣	dioj
@@ -5449,7 +5394,6 @@ sort: original
 彫	dnkp
 扚	dnfu
 椆	dnmk
-汈	dndd
 琱	dnwk
 瘹	dnju
 盄	dnvm
@@ -5957,7 +5901,6 @@ sort: original
 鍍	dujy
 鑟	dujb
 闍	dumo
-阇	dumo
 靯	dugt
 韇	dugb
 韣	duvi
@@ -6185,7 +6128,6 @@ sort: original
 碷	dyuo
 蜳	dyiz
 踲	dyzo
-蹾	dyzw
 躉	dycr
 逇	dyzy
 遯	dyzu
@@ -6295,7 +6237,6 @@ sort: original
 隓	doeg
 隳	doex
 飿	dori
-饳	doui
 馱	domd
 駄	domt
 鬌	doao
@@ -6401,7 +6342,6 @@ sort: original
 堮	eetk
 妸	eenk
 妿	eeln
-姶	eenk
 娾	eent
 娿	eeen
 𡱻	eeuy
@@ -6514,7 +6454,6 @@ sort: original
 𥑺	eeup
 𥑾	eeuc
 𥓈	eeuu
-𥔲	eeuk
 𥯳	eevk
 𦊪	eekk
 𦛅	eenn
@@ -6765,7 +6704,6 @@ sort: original
 桳	fjmu
 棥	fjmm
 橎	fjmt
-氾	fjdv
 汎	fjdf
 滼	fjdf
 瀪	fjpu
@@ -6878,7 +6816,6 @@ sort: original
 祊	fhpf
 紡	fhyf
 𩨣	fhgf
-蚄	fhif
 訪	fhwf
 趽	fhzf
 鈁	fhjf
@@ -7043,7 +6980,6 @@ sort: original
 䩿	ffgb
 䯨	ffwd
 䴅	ffun
-偾	ffrr
 僨	ffrb
 坆	fftw
 墳	fftb
@@ -7116,7 +7052,6 @@ sort: original
 𣬩	ffbm
 𣯻	ffum
 𣱦	ffqm
-𣸣	ffdr
 𤔟	ffwv
 𤖘	ffpb
 𤗸	ffpb
@@ -7181,7 +7116,6 @@ sort: original
 桻	fgmf
 楓	fgmi
 檒	fgmi
-浲	fgdf
 渢	fgdi
 湗	fgdc
 溄	fgdl
@@ -7288,7 +7222,6 @@ sort: original
 㐲	furd
 㓡	fufd
 㕊	fuif
-㕮	fukx
 㗘	fukc
 㙏	futw
 㚆	fuww
@@ -7369,7 +7302,6 @@ sort: original
 嘸	fukh
 坿	futc
 垘	futq
-垺	futz
 妋	funf
 姇	furn
 娐	funz
@@ -7413,7 +7345,6 @@ sort: original
 癁	fubw
 盙	fufm
 砩	fuuf
-祓	fupd
 祔	fupc
 禣	fupc
 秿	fuhf
@@ -7744,7 +7675,6 @@ sort: original
 𩕭	gdcb
 㶥	gjhg
 㺂	gjqk
-㽏	gjdg
 䃭	gjux
 䇞	gjvg
 䔈	gjcb
@@ -8182,7 +8112,6 @@ sort: original
 䔈	gscb
 䡗	gsgi
 䢚	gszg
-䢼	gsce
 䱋	gsab
 䳍	gscn
 侊	gsrw
@@ -8289,7 +8218,6 @@ sort: original
 傋	gzrr
 傋	gzrz
 冓	gzaz
-句	gzbk
 呴	gzkk
 啂	gzkv
 坸	gztk
@@ -8327,7 +8255,6 @@ sort: original
 遘	gzzz
 鈎	gzjs
 鉤	gzjk
-雊	gzbf
 鞲	gzgz
 韝	gzvr
 韝	gzvz
@@ -8397,7 +8324,6 @@ sort: original
 唃	guky
 啒	guki
 嗗	gukg
-嘏	guuy
 夃	guny
 嫴	gunu
 尳	guyg
@@ -8411,14 +8337,12 @@ sort: original
 杚	gumq
 柧	gumg
 棝	gumk
-榖	guuy
 榾	gumg
 橭	gumu
 櫎	gumb
 泒	gudg
 淈	gudi
 濲	gudy
-牿	gunk
 皷	guuy
 皼	guuy
 盬	guim
@@ -8435,10 +8359,8 @@ sort: original
 罛	gusg
 脵	guot
 苽	gucg
-蓇	gucg
 薣	gucy
 蠱	guim
-觚	gudg
 詁	guwk
 賈	guxb
 軱	guig
@@ -8450,7 +8372,6 @@ sort: original
 錮	gujk
 顧	guhb
 餶	gurg
-馉	guug
 鮕	guak
 鯝	guak
 鴣	guun
@@ -8637,7 +8558,6 @@ sort: original
 矝	grss
 礶	gruf
 窤	grbb
-筦	grve
 綸	gryc
 罆	grfb
 舘	grrk
@@ -8707,7 +8627,6 @@ sort: original
 炛	glhb
 烡	glhb
 獷	glqb
-珖	glww
 硄	gluw
 臦	glii
 臩	glil
@@ -8770,7 +8689,6 @@ sort: original
 匱	gvkb
 厬	gvik
 垝	gvtv
-姽	gvnv
 媯	gvnh
 嫢	gvfn
 嬀	gvwh
@@ -8779,7 +8697,6 @@ sort: original
 巂	gvek
 帰	gvhj
 庪	gvgy
-廆	gvgg
 恑	gvxv
 摫	gvfe
 撌	gvfb
@@ -9105,7 +9022,6 @@ sort: original
 䠽	hdua
 䯐	hdgr
 䱺	hdaa
-咍	hdkk
 塰	hddt
 妎	hdnl
 拸	hdfx
@@ -9220,7 +9136,6 @@ sort: original
 嫨	hjnn
 屽	hjeg
 忓	hjxg
-扞	hjfg
 攼	hjgw
 旰	hjog
 晘	hjog
@@ -9229,7 +9144,6 @@ sort: original
 椷	hjmk
 歛	hjrr
 汵	hjdv
-浛	hjdk
 浫	hjdg
 涆	hjdg
 漢	hjdn
@@ -9428,10 +9342,8 @@ sort: original
 儫	hcru
 呺	hckv
 哠	hckk
-嗥	hcku
 嘷	hcku
 噑	hcku
-嚆	hckk
 悎	hcxk
 昦	hcol
 晧	hcok
@@ -9450,7 +9362,6 @@ sort: original
 獔	hcqu
 皋	hcbu
 皜	hcbk
-皞	hcbu
 皡	hcbu
 皥	hcbu
 秏	hchm
@@ -10079,7 +9990,6 @@ sort: original
 乕	hupl
 乯	huhv
 俿	hurj
-冱	hudh
 匢	hukw
 匫	huko
 喖	hukk
@@ -10123,7 +10033,6 @@ sort: original
 滸	hudw
 濩	hudy
 瀫	hudy
-烀	huhh
 焀	huhk
 熩	huhb
 瓡	hutg
@@ -10135,7 +10044,6 @@ sort: original
 絗	huyk
 綔	hudx
 縎	huyg
-縠	huuy
 膴	huoh
 芐	hucx
 芔	huvl
@@ -10149,7 +10057,6 @@ sort: original
 虝	huhw
 螜	huui
 衚	huii
-觳	huuy
 觷	hupy
 謼	huwh
 護	huwy
@@ -10509,7 +10416,6 @@ sort: original
 嚾	hrkf
 垸	hrte
 堚	hrti
-奂	hrdd
 奐	hrdd
 孉	hrnf
 寏	hrbd
@@ -10554,7 +10460,6 @@ sort: original
 酄	hrce
 鍰	hrjy
 鐶	hrjy
-镮	hrjy
 闤	hrmy
 阛	hrmy
 雈	hrcf
@@ -10628,7 +10533,6 @@ sort: original
 㬻	hlov
 㾠	hlbw
 㾮	hlbw
-㿠	hlbw
 䁜	hlow
 䄓	hlpw
 䅣	hlhw
@@ -10667,12 +10571,10 @@ sort: original
 熿	hlhb
 爌	hlhb
 獚	hlqb
-瑝	hlww
 皝	hlbw
 皩	hlbw
 穔	hlhb
 縨	hlyw
-艎	hlvw
 葟	hlcw
 衁	hlwx
 詤	hlwv
@@ -10682,7 +10584,6 @@ sort: original
 鍠	hljw
 鎤	hljw
 鐄	hljb
-锽	hljw
 韹	hllw
 餭	hlrw
 騜	hlmw
@@ -10829,7 +10730,6 @@ sort: original
 毇	hvjy
 泋	hvdc
 洃	hvdh
-浍	hvds
 湏	hvdb
 溃	hvdr
 滙	hvdf
@@ -10839,7 +10739,6 @@ sort: original
 濊	hvdp
 瀈	hvdi
 灳	hvbh
-烠	hvho
 烣	hvhh
 煇	hvhi
 燬	hvhy
@@ -10860,7 +10759,6 @@ sort: original
 繢	hvyb
 繪	hvyo
 缋	hvsr
-翚	hvxi
 翬	hvxi
 翽	hvvx
 芔	hvvl
@@ -11132,7 +11030,6 @@ sort: original
 檴	homy
 沎	hodb
 湱	hodu
-漷	hode
 濊	hodp
 瀖	hodf
 灬	hodd
@@ -11160,7 +11057,6 @@ sort: original
 鈥	hojh
 鍃	hojx
 鑊	hojy
-锪	hojx
 閄	homr
 雘	hody
 靃	hoyf
@@ -11318,13 +11214,11 @@ sort: original
 丮	jivl
 乁	jivv
 亼	jira
-伋	jirj
 偮	jire
 僟	jird
 兾	jibb
 刉	jiqd
 刏	jiqd
-剞	jidd
 剤	jiwd
 劑	jiwd
 勣	jifl
@@ -11340,12 +11234,10 @@ sort: original
 嘰	jikd
 嚌	jikl
 坖	jiet
-垍	jitz
 堲	cigt
 塈	jigt
 塉	jito
 妀	jijn
-姞	jink
 尐	jixd
 屰	jibp
 峜	jiev
@@ -11376,7 +11268,6 @@ sort: original
 暩	jiox
 曁	jiba
 朞	jiqo
-枅	jimk
 梞	jimx
 楖	jime
 極	jima
@@ -11390,7 +11281,6 @@ sort: original
 檵	jimv
 櫅	jime
 櫭	jima
-殛	jida
 毄	jiiy
 汥	jidy
 泲	jidp
@@ -11401,7 +11291,6 @@ sort: original
 潗	jidm
 濈	jida
 濟	jide
-瀱	jidd
 焏	jilh
 犱	jiqw
 璣	jiwd
@@ -11419,7 +11308,6 @@ sort: original
 禨	jipd
 稘	jihb
 稩	jiho
-穄	jihx
 穊	jihv
 積	jihb
 穖	jihd
@@ -11442,17 +11330,14 @@ sort: original
 繼	jiyv
 羇	jisk
 羈	jism
-耤	jilo
 耭	jild
 膌	jioo
 臮	jizr
 艥	jiva
-芰	jicy
 苙	jicl
 茍	jick
 茤	jicx
 葪	jicd
-蒺	jicu
 蔇	jicv
 蕀	jicn
 薊	jicd
@@ -11471,7 +11356,6 @@ sort: original
 覊	jixm
 覬	jiee
 觙	jidj
-觭	jidk
 計	jiwu
 記	jiwj
 誋	jiwx
@@ -11534,7 +11418,6 @@ sort: original
 鷄	jipn
 鷑	jivn
 鸄	jibn
-鹡	jidn
 𪊨	jigo
 𪊋	jigj
 齌	jiwm
@@ -11846,13 +11729,11 @@ sort: original
 榢	jxmu
 檟	jxmb
 毠	jxlm
-泇	jxdk
 浹	jxdj
 犌	jxny
 猰	jxqd
 猳	jxqy
 玾	jxwj
-瘕	jxby
 筴	jxvj
 糘	jxmu
 耞	jxlk
@@ -12028,7 +11909,6 @@ sort: original
 検	jmmn
 椷	jmmk
 椾	jmmd
-楗	jmmz
 榗	jmmo
 樫	jmmt
 橏	jmmk
@@ -12067,10 +11947,8 @@ sort: original
 礛	jmum
 礷	jmum
 稴	jmhn
-笕	jmve
 筧	jmve
 箋	jmvg
-篯	jmvj
 簡	jmvo
 籈	jmvw
 籛	jmvg
@@ -12104,7 +11982,6 @@ sort: original
 詃	jmwy
 諓	jmwg
 諫	jmwj
-謇	jmbk
 謭	jmwd
 譛	jmwo
 譼	jmik
@@ -12412,7 +12289,6 @@ sort: original
 䪒	jnvv
 䴛	jnlo
 僥	jnrw
-僬	jnrh
 儌	jnrw
 劋	jnkd
 勦	jnvl
@@ -12429,7 +12305,6 @@ sort: original
 嶠	jnek
 嶣	jneh
 徺	jniw
-恔	jnxx
 悎	jnxk
 憍	jnxk
 憢	jnxw
@@ -12451,21 +12326,16 @@ sort: original
 曒	jnow
 樔	jnmg
 湬	jnhu
-滘	jndk
-漖	jndw
 潐	jndh
 澆	jndw
 灂	jndc
 灚	jnde
 烄	jnhx
 煍	jnhh
-燋	jnhh
 燞	jnrh
 獥	jnqw
 珓	jnwx
-璬	jnww
 癄	jnbh
-皦	jnbw
 矯	jnuk
 穚	jnhk
 窌	jnbe
@@ -12495,7 +12365,6 @@ sort: original
 較	jnix
 轇	jnip
 轎	jnik
-醮	jnyh
 釂	jnyc
 釥	jnjx
 鉸	jnjx
@@ -12649,7 +12518,6 @@ sort: original
 䲙	jpae
 䲸	jprn
 丯	jplp
-价	jprl
 倢	jprr
 偼	jprr
 傑	jprm
@@ -12675,7 +12543,6 @@ sort: original
 嫅	jpng
 尐	jpxd
 屆	jpuk
-岊	jpbe
 岕	jpel
 崨	jper
 嵑	jpev
@@ -12727,7 +12594,6 @@ sort: original
 蓵	jpcr
 蛣	jpik
 蛶	jpic
-蜐	jpil
 蝔	jpib
 蠘	jpif
 蠞	jpvi
@@ -12738,7 +12604,6 @@ sort: original
 袷	jppk
 袺	jppk
 裓	jppc
-褯	jppj
 觧	jpdy
 訐	jpwg
 詰	jpwk
@@ -12758,7 +12623,6 @@ sort: original
 鞊	jpgk
 頡	jpub
 飷	jprq
-骱	jpgl
 𩨪	jpgb
 𩨧	jpgb
 𩨦	jpgv
@@ -12943,15 +12807,12 @@ sort: original
 枃	jbmd
 榗	jbmo
 歏	jbnr
-浕	jbdd
 漌	jbda
 濅	jbdy
 濜	jbdm
 煡	jbhz
 燼	jbhm
-琎	jbwz
 琻	jbwj
-瑨	jbwo
 璡	jbwf
 璶	jbwm
 盡	jbvm
@@ -12973,7 +12834,6 @@ sort: original
 謹	jbwa
 賮	jbvb
 贐	jbom
-赆	jbkd
 進	jbzf
 釒	jbra
 釿	jbjj
@@ -13086,13 +12946,11 @@ sort: original
 涇	jkdg
 淨	jkdl
 璄	jkwe
-璥	jkww
 痙	jkbg
 秔	jkhj
 稉	jkhg
 穽	jkbj
 竧	jklu
-竫	jkll
 競	jkle
 竸	jkle
 箐	jkvo
@@ -13437,11 +13295,9 @@ sort: original
 據	jufu
 擧	jupu
 昛	juoj
-枸	jumk
 梮	jumk
 椇	jumb
 椈	jumm
-椐	jumk
 榘	juum
 檋	jumi
 櫸	juml
@@ -13455,7 +13311,6 @@ sort: original
 淗	judm
 渠	judm
 湨	judq
-澽	judu
 烥	juhi
 焣	jueh
 犑	junq
@@ -13463,7 +13318,6 @@ sort: original
 珇	juwq
 眗	juok
 瞿	juof
-秬	juhj
 窶	jubn
 簴	juvb
 粔	jumj
@@ -13474,7 +13328,6 @@ sort: original
 聥	jued
 舉	jupl
 艍	juvk
-蒟	juck
 蒩	jucq
 蓻	jucw
 蘜	jucm
@@ -13498,7 +13351,6 @@ sort: original
 躹	juum
 車	jual
 輂	juci
-遽	juzu
 邭	jube
 郹	juoe
 鉅	jujj
@@ -13703,7 +13555,6 @@ sort: original
 錈	jrjv
 鎸	jrjn
 鐫	jrjv
-锩	jrjv
 闂	jrmv
 雋	jrrv
 鞙	jrgo
@@ -13770,7 +13621,6 @@ sort: original
 㭰	jtvn
 㭾	jtmi
 㰐	jtmz
-㵐	jtdr
 㷾	jthu
 㸕	jtvy
 㹟	jtqg
@@ -14086,7 +13936,6 @@ sort: original
 鐦	kdjk
 開	kdmk
 闓	kdma
-闿	kdmj
 颽	kdei
 𩘥	kdjj
 𠢲	kddl
@@ -14269,7 +14118,6 @@ sort: original
 剋	keud
 勀	keul
 勊	keul
-匼	kekk
 堁	ketg
 娔	kene
 尅	keuc
@@ -14734,7 +14582,6 @@ sort: original
 誆	klww
 誑	klww
 貺	kloe
-贶	klke
 軖	kliw
 軠	klir
 軦	klie
@@ -14907,7 +14754,6 @@ sort: original
 𩹍	kvat
 𪆴	kvcn
 𪖢	kvzt
-𫠆	kvur
 𦮙	kvcx
 鲑	kvat
 𪙲	kyuk
@@ -15146,7 +14992,6 @@ sort: original
 逨	ldzl
 郲	ldle
 錸	ldjl
-铼	ldjl
 頼	ldub
 顂	ldlb
 騋	ldml
@@ -15230,7 +15075,6 @@ sort: original
 欖	ljme
 欗	ljmj
 浨	ljdm
-漤	ljdn
 濫	ljdm
 瀾	ljdj
 灆	ljdm
@@ -15328,7 +15172,6 @@ sort: original
 嫏	lhne
 斏	lhwl
 朖	lhol
-桹	lhml
 樃	lhmo
 欴	lhdr
 瑯	lhwe
@@ -15719,7 +15562,6 @@ sort: original
 䶘	livl
 儮	lirv
 儷	lirb
-凓	lidm
 刕	lidd
 剓	lihd
 剺	liwd
@@ -15730,7 +15572,6 @@ sort: original
 厲	liiy
 叓	liay
 叕	liyy
-呖	likl
 唎	likd
 嚦	likv
 囄	likf
@@ -15748,7 +15589,6 @@ sort: original
 峲	lied
 巁	liey
 廲	ligb
-悝	lixl
 悡	lihx
 悧	lixd
 悷	lixq
@@ -15764,9 +15604,7 @@ sort: original
 暦	liio
 曆	liio
 曞	lioy
-朸	liml
 杝	limy
-枥	liml
 柂	liml
 栃	limw
 栛	liml
@@ -15785,8 +15623,6 @@ sort: original
 歷	liiv
 沴	lidp
 沵	lidx
-浬	lidl
-浰	lidd
 涖	lidl
 濿	lidy
 瀝	lidv
@@ -15796,7 +15632,6 @@ sort: original
 犂	lihn
 犛	liwn
 犡	liny
-珕	liwl
 琍	liwd
 瑮	liwm
 瓅	liwm
@@ -15832,14 +15667,12 @@ sort: original
 纚	liyb
 脷	liod
 艃	livl
-苈	licl
 苙	licl
 茘	licd
 荲	licl
 菞	licp
 蒚	licl
 蒞	licl
-蓠	licd
 蔾	licm
 藶	licv
 蘺	licf
@@ -15864,7 +15697,6 @@ sort: original
 躒	lizm
 轢	liim
 轣	liiv
-轹	liil
 迣	lizu
 邌	lizu
 邐	lizb
@@ -15886,14 +15718,12 @@ sort: original
 靋	liyv
 驪	limb
 鬁	liad
-鬲	lial
 鯉	lial
 鯏	liad
 鯬	liha
 鱧	liaa
 鱱	liay
 鱺	liab
-鲡	lial
 鳨	linl
 鴗	liln
 鵹	lihn
@@ -16145,7 +15975,6 @@ sort: original
 𪙱	ligk
 𪙪	liik
 𫐆	liil
-𫟷	lijl
 𪒺	lihh
 𪏾	lihn
 濼	lidm
@@ -16324,7 +16153,6 @@ sort: original
 䭪	llul
 両	llak
 倆	llrr
-倞	llrx
 兩	llar
 哴	llkl
 唡	llkl
@@ -16638,7 +16466,6 @@ sort: original
 碄	lbum
 綝	lbym
 繗	lbyl
-翷	lbmx
 臨	lbik
 菻	lbcm
 藺	lbcf
@@ -16751,7 +16578,6 @@ sort: original
 櫺	lkmk
 欞	lkmr
 淩	lkdw
-澪	lkds
 燯	lkhs
 爧	lkhr
 狑	lkqs
@@ -16933,7 +16759,6 @@ sort: original
 𤲢	lqyt
 畱	lqat
 癅	lqbt
-碌	lquu
 磂	lqut
 磟	lqup
 窌	lqbe
@@ -17052,7 +16877,6 @@ sort: original
 巄	lsev
 徿	lsiv
 攏	lsfv
-昽	lsol
 曨	lsov
 朧	lsov
 梇	lsmc
@@ -17164,7 +16988,6 @@ sort: original
 摟	lzfn
 樓	lzmn
 𩫰	lzwn
-溇	lzdn
 漊	lzdn
 熡	lzhn
 甊	lzlw
@@ -17307,7 +17130,6 @@ sort: original
 祿	lupu
 穋	luhp
 穞	luho
-簏	luvb
 簬	luvk
 簵	luvk
 簶	luvu
@@ -17320,7 +17142,6 @@ sort: original
 膔	luob
 臚	luob
 舮	luvh
-舻	luvu
 艣	luvl
 艪	luvo
 艫	luvm
@@ -17617,7 +17438,6 @@ sort: original
 臝	lowf
 蘿	locf
 蛒	loik
-蠃	lowf
 覶	lope
 覼	loae
 詻	lowk
@@ -17714,7 +17534,6 @@ sort: original
 慺	lvxn
 挔	lvfy
 捛	lvfk
-梠	lvmk
 櫖	lvmx
 櫚	lvmk
 氀	lvlm
@@ -18122,12 +17941,10 @@ sort: original
 萺	mcco
 蓩	mccl
 蝐	mcio
-蟊	mcsi
 覒	mcme
 貓	mcvt
 貿	mcpb
 軞	mcim
-鄚	mcce
 鄮	mcpe
 酕	mcym
 鉚	mcje
@@ -18232,7 +18049,6 @@ sort: original
 毎	mwpm
 沒	mwdy
 沬	mwdw
-渼	mwdd
 湈	mwdm
 煝	mwho
 燘	mwhw
@@ -18256,7 +18072,6 @@ sort: original
 蝞	mwio
 谜	mwyz
 跊	mwzw
-郿	mwve
 鋂	mwjm
 鎂	mwjd
 鎇	mwjo
@@ -18402,7 +18217,6 @@ sort: original
 鯍	mgav
 鯭	mgam
 鸏	mgcn
-鹲	mgcn
 黽	mgle
 𪓑	mgpe
 𪓕	mgko
@@ -18587,7 +18401,6 @@ sort: original
 詸	miwm
 謎	miwz
 謐	miwm
-醾	miym
 醿	miyx
 釄	miyf
 銤	mijm
@@ -19067,7 +18880,6 @@ sort: original
 爅	moht
 狢	moqk
 獏	moqd
-瘼	mobd
 皌	mobm
 眜	moom
 眽	moon
@@ -19083,7 +18895,6 @@ sort: original
 纆	moyt
 脈	moon
 莈	mocy
-藦	mocu
 蛨	moib
 蟆	moid
 蟔	moih
@@ -19094,7 +18905,6 @@ sort: original
 貈	movv
 銆	mojb
 鏌	mojd
-靺	mogm
 饃	mord
 饝	moru
 驀	mocm
@@ -19992,10 +19802,8 @@ sort: original
 篞	npvt
 籋	npvx
 糱	npvm
-糵	npcm
 聶	npee
 臲	npzv
-菍	npcx
 蠥	npvi
 讘	npwe
 踂	npzv
@@ -20431,7 +20239,6 @@ sort: original
 汃	padb
 派	padn
 皅	pabb
-舥	pavb
 苩	pacb
 袙	papb
 鈀	pajb
@@ -20462,7 +20269,6 @@ sort: original
 犤	pdnb
 猅	pdqf
 箄	pdvu
-簰	pdvu
 簲	pdvu
 輫	pdif
 鎃	pdjn
@@ -20517,7 +20323,6 @@ sort: original
 聁	pjed
 肨	pjof
 膰	pjot
-般	pjvy
 萠	pjco
 蒰	pjcy
 詊	pjwb
@@ -20618,7 +20423,6 @@ sort: original
 䠙	pczf
 䩝	pcgg
 䶌	pczs
-匏	pcds
 嚗	pcku
 垉	pcts
 奅	pcde
@@ -20901,10 +20705,8 @@ sort: original
 䴽	pilu
 伓	pirb
 副	piad
-否	pibk
 噽	piup
 嚊	pikl
-嚭	piuk
 坏	pitb
 壀	pitu
 妚	pinb
@@ -20986,7 +20788,6 @@ sort: original
 鵧	pibn
 鷿	piun
 鸊	piun
-鼙	piuu
 𠜱	pipd
 𠡄	pivl
 𠨸	piin
@@ -21249,12 +21050,10 @@ sort: original
 䍈	pkfp
 䓑	pkck
 䶄	pkjp
-冯	pkdm
 凴	pkdj
 塀	pktk
 屛	pkug
 岼	pkep
-帡	pkjk
 帲	pkjg
 幈	pkjk
 庰	pkgk
@@ -21487,7 +21286,6 @@ sort: original
 舖	purf
 舗	purf
 菐	puyn
-蒱	pucf
 諩	puwy
 譜	puwo
 贌	puon
@@ -21632,7 +21430,6 @@ sort: original
 𪗞	qivl
 亝	qise
 伎	qiry
-俟	qiru
 倛	qirb
 傶	qirx
 僛	qirr
@@ -21648,7 +21445,6 @@ sort: original
 啟	qihw
 喰	qikl
 噐	qikk
-埼	qitk
 墄	qitx
 夡	qixk
 岓	qiej
@@ -21677,22 +21473,17 @@ sort: original
 暣	qiom
 枝	qimy
 栔	qifm
-桤	qimj
 桼	qimu
 梩	qiml
 棄	qiwm
 棊	qiqm
 棲	qimn
 榿	qima
-槭	qimx
 檱	qimb
 櫀	qimx
 欫	qiwr
-欹	qidr
 気	qiqx
 氣	qiqm
-汔	qidq
-洓	qidn
 淒	qidn
 湆	qido
 湇	qido
@@ -21715,7 +21506,6 @@ sort: original
 礘	qiuh
 禥	qipt
 稘	qihb
-稽	qiho
 竐	qily
 竒	qiwk
 簯	qivb
@@ -21725,7 +21515,6 @@ sort: original
 紪	qiyb
 綥	qiyl
 綨	qiyb
-綮	qihx
 綺	qiyk
 緀	qiyn
 緝	qiye
@@ -22082,7 +21871,6 @@ sort: original
 嗛	qmkn
 圱	qmpt
 塹	qmit
-墘	qmtq
 壍	qmdt
 奷	qmnq
 婜	qmin
@@ -22120,7 +21908,6 @@ sort: original
 欿	qmdr
 歬	qmvv
 汘	qmdq
-汧	qmdk
 淺	qmdg
 潛	qmdo
 濳	qmdo
@@ -22151,7 +21938,6 @@ sort: original
 蚈	qmik
 蚙	qmiv
 蜸	qmii
-褰	qmby
 諐	qmrk
 謙	qmwn
 譴	qmwz
@@ -22179,7 +21965,6 @@ sort: original
 鰬	qmaw
 鳽	qmkn
 鵮	qmdn
-鹐	qmdn
 黚	qmhg
 𠀼	qmax
 𠊭	qmrk
@@ -22400,7 +22185,6 @@ sort: original
 帩	qnjo
 幓	qnjp
 幧	qnjm
-愀	qnxh
 摮	qnfu
 撽	qnfw
 𩫈	qnwq
@@ -22539,7 +22323,6 @@ sort: original
 帹	qpjn
 悏	qpxj
 愜	qpxj
-慊	qpxn
 朅	qptv
 栔	qpfm
 椄	qpmn
@@ -22626,7 +22409,6 @@ sort: original
 䶖	qbvv
 兓	qbav
 吢	qbxk
-吣	qbkx
 唚	qbky
 坅	qbtv
 埐	qbty
@@ -22757,7 +22539,6 @@ sort: original
 埥	qkto
 夝	qkxu
 寈	qkbo
-庼	qkgr
 廎	qkgb
 慶	qkgw
 掅	qkfo
@@ -22776,7 +22557,6 @@ sort: original
 甠	qkou
 硘	qkuk
 綪	qkyo
-綮	qkhx
 葝	qkcl
 親	qkle
 請	qkwo
@@ -22965,7 +22745,6 @@ sort: original
 蘒	qqcv
 虯	qqil
 蛷	qqiq
-蝤	qqiy
 蝵	qqhi
 蟗	qqai
 蠤	qqbi
@@ -23099,7 +22878,6 @@ sort: original
 欪	quir
 浀	qudq
 淭	qudm
-焌	quhw
 煀	quhi
 爠	quhf
 璖	quwm
@@ -23396,7 +23174,6 @@ sort: original
 琷	qtwq
 皵	qtcy
 硞	qtuk
-碏	qtuo
 確	qtuf
 碻	qtuk
 礐	qtpu
@@ -23635,7 +23412,6 @@ sort: original
 袵	rfpr
 訒	rfwr
 認	rfwx
-讱	rfyr
 躵	rfux
 軔	rfir
 釰	rfjr
@@ -23888,7 +23664,6 @@ sort: original
 醹	ruye
 銣	rujk
 顬	ruyb
-颥	ruyr
 鱬	ruae
 鳰	rurn
 鴑	runn
@@ -24209,7 +23984,6 @@ sort: original
 褬	shpm
 鎟	shjm
 顙	shyb
-颡	shyr
 𡕏	shum
 𡠏	shnm
 𣉕	shom
@@ -24395,7 +24169,6 @@ sort: original
 帹	uajn
 廈	uagw
 挱	uafu
-挲	uadu
 摋	uafy
 桬	uadm
 榝	uamy
@@ -24526,7 +24299,6 @@ sort: original
 僐	ujrk
 儃	ujra
 刪	ujld
-剡	ujhd
 剼	ujsd
 單	ujkl
 嘇	ujkp
@@ -24561,7 +24333,6 @@ sort: original
 繕	ujyk
 羶	ujya
 脠	ujoz
-芟	ujcy
 蟺	ujia
 覢	ujhe
 訕	ujwe
@@ -24571,7 +24342,6 @@ sort: original
 赸	ujte
 軕	ujie
 邖	ujee
-鄯	ujye
 釤	ujjp
 銏	ujjc
 鐥	ujjk
@@ -24650,7 +24420,6 @@ sort: original
 䬕	uhji
 丄	uhla
 傷	uhrw
-埫	uhtk
 尙	uhxk
 恦	uhxk
 愓	uhxw
@@ -24658,7 +24427,6 @@ sort: original
 扄	uhhk
 樉	uhmx
 殤	uhdw
-汤	uhdp
 湯	uhdw
 滳	uhdk
 漡	uhdw
@@ -24708,7 +24476,6 @@ sort: original
 旓	ucfo
 焼	uchw
 燒	uchw
-筲	ucvo
 紹	ucyk
 綤	ucdx
 莦	ucco
@@ -24787,7 +24554,6 @@ sort: original
 涻	uedk
 渉	uedu
 灄	uede
-畬	uert
 畭	ueth
 磼	ueum
 舎	uerk
@@ -24896,7 +24662,6 @@ sort: original
 渖	ufdu
 滲	ufdp
 瀋	ufdt
-甡	ufuu
 甧	ufuo
 瘮	ufbp
 眒	ufou
@@ -24911,7 +24676,6 @@ sort: original
 糣	ufmo
 紳	ufyu
 罙	ufbm
-罧	ufsm
 脤	ufon
 腎	ufio
 葠	ufcy
@@ -24926,13 +24690,11 @@ sort: original
 詵	ufwe
 諗	ufwx
 讅	ufwt
-诜	ufye
 谉	ufyu
 邥	ufde
 鉮	ufju
 鋠	ufjn
 頣	ufib
-𬳽	ufme
 駪	ufme
 魫	ufav
 鯓	ufau
@@ -25034,7 +24796,6 @@ sort: original
 狌	ugqu
 珄	ugwu
 甸	ugbt
-眚	uguo
 竔	uglu
 縄	ugyv
 繉	ugyd
@@ -25126,7 +24887,6 @@ sort: original
 䭄	uiru
 䰄	uiax
 䲽	uiun
-䴓	uian
 䶡	uivd
 䶵	uirj
 𪛔	uivj
@@ -25178,7 +24938,6 @@ sort: original
 榯	uimc
 檡	uimg
 泽	uidl
-浉	uidj
 湤	uidy
 溡	uidc
 溮	uidj
@@ -25186,7 +24945,6 @@ sort: original
 澤	uidg
 澨	uidr
 濕	uidh
-炻	uihu
 烒	uihg
 煶	uihr
 狧	uiqk
@@ -25202,7 +24960,6 @@ sort: original
 硕	uiur
 碩	uiub
 礻	uidd
-祏	uipu
 秲	uihc
 竍	uilu
 笶	uivu
@@ -25218,7 +24975,6 @@ sort: original
 蝕	uiri
 蝨	uivi
 褷	uipr
-襫	uipb
 襹	uipb
 視	uipe
 觢	uify
@@ -25262,7 +25018,6 @@ sort: original
 鳲	uiun
 鳾	uian
 鶳	uinj
-鼫	uiju
 鼭	uijc
 𪕵	uijc
 𠀍	uiav
@@ -25403,7 +25158,6 @@ sort: original
 痩	uzby
 綬	uzyy
 膄	uzoy
-艏	uzvz
 鏉	uzjr
 龵	uzpp
 𠈅	uzrw
@@ -25497,7 +25251,6 @@ sort: original
 樞	uumk
 樹	uumc
 橾	uumm
-殳	uujy
 毺	uumd
 潄	uudw
 潻	uudv
@@ -25510,7 +25263,6 @@ sort: original
 疋	uuvr
 疎	uuvu
 癙	uubv
-秫	uuhu
 稌	uuhh
 竪	uuil
 籔	uuvw
@@ -25536,7 +25288,6 @@ sort: original
 踈	uuzu
 軗	uuiy
 輸	uuid
-鄃	uure
 鉥	uuju
 錰	uujh
 鏣	uujh
@@ -25766,7 +25517,6 @@ sort: original
 䈾	uovo
 䌃	uoyd
 愬	uobx
-数	uomw
 數	uolw
 欶	uouw
 洬	uodd
@@ -25822,7 +25572,6 @@ sort: original
 俬	sirs
 傂	sirj
 儩	sirw
-凘	sidj
 厶	sivd
 噝	sikx
 娰	sinr
@@ -25875,7 +25624,6 @@ sort: original
 鐁	sijj
 颸	sijx
 𩗮	sijt
-飔	sijx
 飤	sirr
 飴	sirk
 飼	sirk
@@ -25947,7 +25695,6 @@ sort: original
 𪕳	sijx
 𪖉	sijj
 㕬	ssks
-㞞	ssur
 㣝	ssiu
 㨦	ssfy
 㩳	ssfy
@@ -25958,7 +25705,6 @@ sort: original
 䢠	sszc
 倯	ssrs
 傱	ssrr
-凇	ssds
 吅	sskk
 嵷	sser
 庺	ssgm
@@ -26150,7 +25896,6 @@ sort: original
 藗	sucz
 蘇	such
 蘓	suca
-觫	sudu
 訴	suwi
 謖	suww
 趚	sutu
@@ -26279,7 +26024,6 @@ sort: original
 夊	svpn
 娞	svnn
 嬘	svnz
-尿	svuu
 嵗	svep
 檖	svmz
 歲	svvp
@@ -26296,7 +26040,6 @@ sort: original
 砕	svuu
 禭	svpz
 穂	svhx
-穟	svhz
 綏	svyn
 縗	svyy
 繀	svyf
@@ -26553,7 +26296,6 @@ sort: original
 橽	tamz
 毾	taom
 涾	tado
-溚	tadk
 澾	tadz
 濌	tavo
 狧	taqk
@@ -26869,7 +26611,6 @@ sort: original
 榶	thmk
 橖	thmm
 湯	thdw
-溏	thdk
 漟	thdt
 灙	thdh
 煻	thhk
@@ -26887,14 +26628,12 @@ sort: original
 蝪	thiw
 赯	thtk
 踼	thzw
-鄌	thge
 醣	thyk
 鎕	thjk
 鎲	thje
 鏜	thjt
 鐋	thjw
 钂	thjh
-铴	thjp
 闛	thmt
 隚	thet
 鞺	thgt
@@ -27155,7 +26894,6 @@ sort: original
 躰	tiub
 軆	tiua
 逷	tizw
-遆	tizj
 銻	tijp
 鍗	tijj
 題	tiob
@@ -27472,7 +27210,6 @@ sort: original
 㼗	tkdw
 䅍	tkmz
 䋼	tkym
-䗴	tkiz
 䦐	tkmu
 䫖	tkqb
 䱓	tkaz
@@ -27491,7 +27228,6 @@ sort: original
 涏	tkdz
 濎	tkdv
 烴	tkhg
-烶	tkhz
 甼	tktd
 筳	tkvz
 綎	tkyz
@@ -27572,7 +27308,6 @@ sort: original
 䶱	tswv
 偅	tsrv
 勭	tsll
-哃	tskk
 囲	tskj
 峝	tsek
 庝	tsgd
@@ -27898,7 +27633,6 @@ sort: original
 弚	tvbl
 弟	tvbp
 橔	tvmw
-煺	tvhz
 穨	tvhb
 聉	tvei
 蓷	tvcf
@@ -27954,7 +27688,6 @@ sort: original
 啍	tykz
 噋	tykw
 庉	tygt
-忳	tyxt
 憞	tyxw
 旽	tyot
 朜	tyoz
@@ -28551,7 +28284,6 @@ sort: original
 䵳	wwho
 𪑅	wwhs
 𪐹	wwhn
-亹	wwwq
 倭	wwrn
 偉	wwrl
 偽	wwrh
@@ -28572,7 +28304,6 @@ sort: original
 媦	wwno
 寪	wwbh
 屗	wwuc
-峗	wwev
 峞	wwev
 崣	wwen
 嵔	wwen
@@ -28596,13 +28327,10 @@ sort: original
 椳	wwmn
 楲	wwmn
 欈	wwmk
-沩	wwdw
-洧	wwdo
 浘	wwdm
 渨	wwdn
 湋	wwdl
 溈	wwdh
-溦	wwdw
 潙	wwdh
 潿	wwdl
 濰	wwdf
@@ -28610,14 +28338,12 @@ sort: original
 瀢	wwdz
 為	wwvh
 煒	wwhl
-煟	wwho
 熭	wwfh
 燰	wwhw
 爲	wwph
 犚	wwun
 犩	wwhn
 猚	wwqf
-琟	wwwf
 瑋	wwwl
 瓗	wwwk
 痏	wwbo
@@ -28626,7 +28352,6 @@ sort: original
 瞆	wwor
 矀	wwow
 硊	wwuv
-硙	wwuj
 磈	wwug
 磑	wwua
 維	wwyf
@@ -28650,7 +28375,6 @@ sort: original
 蜼	wwif
 蝛	wwin
 蝟	wwio
-螱	wwui
 衛	wwii
 衞	wwii
 褽	wwuy
@@ -28675,7 +28399,6 @@ sort: original
 鏏	wwje
 闈	wwml
 隇	wwen
-隈	wwen
 隹	wwrf
 霺	wwyw
 韋	wwvl
@@ -28699,7 +28422,6 @@ sort: original
 鮪	wwao
 鰃	wwan
 鰄	wwan
-鳂	wwan
 𠄿	wwel
 𠆟	wwwu
 𠙕	wwjk
@@ -28729,7 +28451,6 @@ sort: original
 𣨙	wwdn
 𣩪	wwdp
 𣫪	wwuo
-𣲗	wwdw
 𣽴	wwdo
 𤀷	wwdo
 𤁿	wwdo
@@ -29128,7 +28849,6 @@ sort: original
 廡	wugh
 弙	wugy
 忢	wuwx
-怃	wuxw
 悞	wuxd
 悮	wuxt
 惡	wuyx
@@ -29140,7 +28860,6 @@ sort: original
 敄	wusw
 杅	wumy
 杇	wumk
-杌	wumw
 柮	wumi
 橆	wupm
 歍	wuwr
@@ -29148,8 +28867,6 @@ sort: original
 汚	wudv
 沕	wudw
 洖	wudt
-洿	wudk
-浯	wudk
 渞	wudz
 溩	wudw
 潕	wudh
@@ -29158,11 +28875,9 @@ sort: original
 熃	wush
 熓	wunw
 玝	wuww
-珸	wuwk
 瑦	wuww
 璑	wuwh
 甒	wupw
-痦	wubk
 瞴	wuoh
 矹	wuuw
 碔	wuuv
@@ -29185,20 +28900,17 @@ sort: original
 趶	wuzy
 躌	wuzl
 逜	wuzk
-郚	wuwe
 鄔	wuwe
 釫	wujk
 鋘	wujt
 鋙	wujk
 鎢	wujw
-铻	wujk
 阢	wuew
 陚	wuev
 隖	wuew
 雺	wuyp
 霚	wuyw
 霧	wuyl
-靰	wugw
 騖	wusm
 鯃	wuak
 鰞	wuaw
@@ -29207,7 +28919,6 @@ sort: original
 鵡	wuan
 鶩	wusn
 鷡	wupn
-鼯	wujk
 𪕡	wuwv
 𪕜	wujd
 鼿	wuzw
@@ -29380,7 +29091,6 @@ sort: original
 䲪	xidn
 䴛	xilo
 䵱	xihk
-俙	xirj
 凞	xidh
 匸	xiav
 卥	xild
@@ -29395,7 +29105,6 @@ sort: original
 壐	xiat
 娭	xinu
 嬆	xinx
-屃	xiur
 屓	xiub
 屖	xiuu
 屭	xiub
@@ -29409,13 +29118,11 @@ sort: original
 怬	xixe
 怸	xiux
 恄	xixk
-恓	xixx
 悕	xixj
 惁	ximx
 愾	xixm
 慀	xixd
 憘	xixk
-憙	xiux
 戯	xihg
 戱	xihg
 戲	xihg
@@ -29436,7 +29143,6 @@ sort: original
 欯	xiur
 欷	xixr
 歖	xiur
-歙	xirr
 氥	xiqx
 洒	xidx
 渓	xidf
@@ -29453,7 +29159,6 @@ sort: original
 熂	xihm
 熈	xiph
 熺	xihk
-熻	xihx
 燨	xihw
 犔	xinm
 犠	xinw
@@ -29464,7 +29169,6 @@ sort: original
 璽	xiay
 瓕	xigy
 瘜	xibx
-睎	xioj
 瞦	xiok
 矖	xiob
 矽	xiux
@@ -29472,10 +29176,7 @@ sort: original
 磎	xiud
 磶	xiuh
 礂	xiuk
-禊	xipd
 稧	xihd
-穸	xibx
-粞	ximx
 糦	ximk
 細	xiyt
 綌	xiyk
@@ -29490,18 +29191,14 @@ sort: original
 翖	xirx
 肹	xiov
 舃	xijh
-舄	xijh
 莃	xicj
-菥	xicj
 葈	xicm
-葸	xicx
 蒠	xicx
 蒵	xicd
 蓆	xicj
 蕮	xich
 薂	xicw
 虩	xixj
-螅	xiix
 螇	xiid
 蟢	xiik
 蠵	xiik
@@ -29517,9 +29214,7 @@ sort: original
 謵	xiwb
 譆	xiwk
 诶	xiyu
-谿	xipk
 豀	xibd
-豨	xiuj
 豯	xiud
 貕	xivd
 赥	xitr
@@ -29532,7 +29227,6 @@ sort: original
 郄	xixe
 郋	xize
 鄎	xize
-酅	xiee
 𩱗	xigl
 釳	xijq
 釸	xijx
@@ -29559,7 +29253,6 @@ sort: original
 餏	xiry
 餼	xirm
 饎	xirk
-饻	xiuy
 騱	ximd
 騽	ximb
 驨	ximk
@@ -29839,7 +29532,6 @@ sort: original
 笚	xxvj
 筪	xxvj
 縖	xxyk
-翈	xxjx
 舝	xxvl
 舺	xxvj
 芐	xxcx
@@ -30031,7 +29723,6 @@ sort: original
 尠	xmqu
 屳	xmru
 峴	xmee
-崄	xmea
 嶮	xmer
 幰	xmjx
 廯	xmgy
@@ -30065,7 +29756,6 @@ sort: original
 瀗	xmdx
 灦	xmdb
 烍	xmhe
-燹	xmuh
 獫	xmqr
 獮	xmqx
 獻	xmhq
@@ -30083,7 +29773,6 @@ sort: original
 礥	xmub
 秈	xmhe
 稴	xmhn
-筅	xmve
 箲	xmve
 粯	xmme
 糮	xmmm
@@ -30097,7 +29786,6 @@ sort: original
 繊	xmyy
 纎	xmyj
 纖	xmyj
-缐	xmsu
 羨	xmyr
 羬	xmyk
 胘	xmoy
@@ -30316,7 +30004,6 @@ sort: original
 夅	xlwl
 姠	xlnk
 嶑	xlen
-庠	xlgy
 廂	xlgo
 忀	xliy
 晑	xlok
@@ -30325,7 +30012,6 @@ sort: original
 楿	xlmo
 欀	xlmy
 潒	xldn
-瓖	xlwy
 瓨	xlgw
 稥	xlho
 絴	xlyy
@@ -30712,7 +30398,6 @@ sort: original
 慀	xpxd
 拹	xpfl
 挾	xpfj
-揳	xpfd
 搚	xpfo
 擕	xpfv
 擷	xpfb
@@ -30722,13 +30407,10 @@ sort: original
 枻	xpmu
 栧	xpmy
 梋	xpmo
-榍	xpmo
 榝	xpmy
 樧	xpmy
 洩	xpdy
-渫	xpdm
 滊	xpdm
-澥	xpdn
 瀉	xpdh
 灺	xphy
 炧	xphy
@@ -30844,7 +30526,6 @@ sort: original
 𤡧	xpqx
 𤢺	xpqb
 𤣑	xpqk
-𤫉	xpwy
 𤮯	xpew
 𤱷	xptl
 𤺎	xpbh
@@ -30971,7 +30652,6 @@ sort: original
 鈊	xbjx
 鋅	xbju
 鐔	xbju
-镡	xbju
 阠	xbeu
 顖	xbpb
 𪐕	xbug
@@ -31047,7 +30727,6 @@ sort: original
 哘	xkki
 垶	xktu
 娙	xkng
-婞	xkng
 嬹	xknb
 巠	xkag
 曐	xkou
@@ -31055,7 +30734,6 @@ sort: original
 涬	xkdg
 滎	xkhu
 狌	xkqu
-瑆	xkwu
 皨	xkbt
 睲	xkou
 箵	xkvo
@@ -31074,11 +30752,9 @@ sort: original
 鉶	xkjd
 銒	xkjj
 鋞	xkrg
-钘	xkjk
 陘	xkeg
 餳	xkrw
 騂	xkmu
-骍	xkmu
 鮏	xkau
 鯹	xkau
 𠀦	xkav
@@ -31130,7 +30806,6 @@ sort: original
 訩	xswk
 詗	xswk
 詾	xswk
-诇	xsyk
 賯	xsoz
 𠓙	xsne
 𡨳	xsbr
@@ -31278,7 +30953,6 @@ sort: original
 侐	xurx
 俆	xurh
 偦	xuro
-冔	xuky
 勗	xuol
 卹	xuxe
 呴	xukk
@@ -31298,7 +30972,6 @@ sort: original
 揟	xufo
 敍	xury
 敘	xurw
-旴	xuoy
 晇	xuok
 暊	xuob
 朂	xuol
@@ -31307,7 +30980,6 @@ sort: original
 槒	xumt
 欨	xubr
 欰	xuxr
-欻	xuhr
 歔	xuhr
 歘	xuhr
 殈	xudx
@@ -31315,7 +30987,6 @@ sort: original
 沀	xuul
 淢	xuda
 湏	xudb
-湑	xudo
 滀	xudt
 滸	xudw
 漵	xudw
@@ -31366,7 +31037,6 @@ sort: original
 賉	xuox
 邪	xuye
 鄦	xupe
-醑	xuyo
 銊	xujx
 鑐	xuje
 須	xupb
@@ -31537,16 +31207,13 @@ sort: original
 懁	xrxy
 懸	xrqx
 敻	xrdw
-晅	xroa
 暅	xroa
 梋	xrmo
 楥	xrmy
 檈	xrmy
 煖	xrhy
 琁	xrwr
-琄	xrwo
 璿	xrwo
-痃	xrby
 癬	xrby
 眴	xroo
 睻	xroa
@@ -31570,7 +31237,6 @@ sort: original
 諼	xrwy
 譞	xrwy
 讂	xrww
-谖	xryy
 贙	xrhb
 軒	xrig
 選	xrzb
@@ -31942,7 +31608,6 @@ sort: original
 氬	yaqy
 漄	yadt
 潝	yadx
-犽	yaqy
 猚	yaqf
 瓛	yawq
 疋	yavr
@@ -32110,11 +31775,9 @@ sort: original
 傿	yjrh
 儼	yjrw
 兗	yjwe
-剡	yjhd
 剦	yjdd
 匽	yjkn
 厃	yjdi
-厣	yjij
 厭	yjiq
 厳	yjxw
 厴	yjij
@@ -32140,7 +31803,6 @@ sort: original
 嬊	yjnn
 嬐	yjnr
 嬮	yjin
-嬿	yjnh
 孍	yjnw
 嵃	yjep
 嵒	yjke
@@ -32156,7 +31818,6 @@ sort: original
 懕	yjix
 懨	yjxq
 𪑇	yjhk
-扊	yjhh
 抁	yjfe
 掞	yjfh
 揅	yjuu
@@ -32189,7 +31850,6 @@ sort: original
 灩	yjdm
 炏	yjhh
 𤊗	yjyh
-烻	yjhz
 焑	yjhm
 焔	yjho
 煙	yjht
@@ -32219,7 +31879,6 @@ sort: original
 菸	yjcd
 萒	yjce
 蔅	yjcn
-虤	yjhj
 裺	yjpd
 褗	yjpn
 覎	yjoz
@@ -32231,7 +31890,6 @@ sort: original
 讌	yjwh
 讞	yjwq
 讠	yjdv
-谳	yjyq
 豓	yjem
 豔	yjem
 豣	yjuk
@@ -32241,11 +31899,8 @@ sort: original
 軅	yjuf
 遃	yjzp
 郔	yjze
-郾	yjke
-鄢	yjve
 酀	yjne
 酓	yjry
-酽	yjyy
 醃	yjyd
 醶	yjyr
 醼	yjyh
@@ -32254,7 +31909,6 @@ sort: original
 閹	yjmd
 閻	yjmj
 閼	yjmd
-阏	yjmd
 阽	yjek
 隁	yjen
 隒	yjen
@@ -32283,7 +31937,6 @@ sort: original
 𪉟	yjlm
 麣	yjgw
 𪋹	yjgw
-黡	yjih
 黤	yjhd
 黫	yjht
 𪐜	yjhq
@@ -32523,7 +32176,6 @@ sort: original
 紻	yhyy
 羏	yhyp
 胦	yhoy
-蛘	yhiy
 蝆	yhil
 詇	yhwy
 諹	yhww
@@ -32930,7 +32582,6 @@ sort: original
 葉	yecm
 蠮	yeix
 謁	yewv
-邪	yeye
 鄴	yeye
 釾	yejy
 鋣	yeje
@@ -33171,7 +32822,6 @@ sort: original
 亄	yiuv
 伇	yiry
 伿	yirb
-佁	yirk
 侇	yiry
 俋	yirb
 偯	yiry
@@ -33180,13 +32830,9 @@ sort: original
 儗	yirr
 兿	yibs
 冝	yibq
-刈	yixd
-劓	yizd
 劮	yiul
-勚	yiul
 勩	yiul
 匇	yibx
-匜	yiky
 叕	yiyy
 吚	yiky
 呭	yiku
@@ -33226,16 +32872,12 @@ sort: original
 彵	yiiy
 忔	yixq
 怈	yixu
-怿	yixl
 恞	yixy
-悒	yixb
 悘	yikx
 悥	yiwx
 憶	yixx
 懌	yixg
 懝	yixr
-扅	yihx
-扆	yihy
 扡	yify
 拸	yifx
 掜	yife
@@ -33251,7 +32893,6 @@ sort: original
 曀	yioa
 曎	yiog
 杝	yimy
-枍	yimv
 枻	yimu
 柂	yimy
 栘	yimx
@@ -33260,7 +32901,6 @@ sort: original
 桋	yimy
 棭	yimn
 椬	yimq
-椸	yimy
 榏	yimm
 槸	yimw
 檍	yimx
@@ -33276,12 +32916,10 @@ sort: original
 泄	yidu
 泆	yidu
 洟	yidy
-洢	yidy
 浂	yidt
 浳	yido
 渏	yidk
 湙	yidd
-潩	yidb
 澺	yidx
 瀷	yidb
 炈	yihy
@@ -33318,7 +32956,6 @@ sort: original
 篒	yivl
 籎	yivr
 縊	yiym
-繄	yikx
 繶	yiyx
 繹	yiyg
 羛	yiyf
@@ -33329,7 +32966,6 @@ sort: original
 膉	yiom
 艗	yivm
 艤	yivw
-艾	yicx
 芅	yicy
 苅	yicd
 苢	yick
@@ -33351,7 +32987,6 @@ sort: original
 衪	yipy
 袘	yipy
 袣	yipu
-裛	yiwy
 裿	yipk
 褹	yipw
 襼	yips
@@ -33390,7 +33025,6 @@ sort: original
 遺	yizb
 郼	yive
 鄓	yize
-酏	yiyy
 醫	yiky
 醳	yiyg
 醷	yiyx
@@ -33404,7 +33038,6 @@ sort: original
 鎰	yijm
 鏔	yijb
 鐿	yijx
-镱	yijx
 阣	yieq
 陭	yiek
 隿	yiyf
@@ -33433,8 +33066,6 @@ sort: original
 鷧	yiun
 鷾	yiln
 鸃	yinw
-鹝	yian
-鹢	yibn
 鹥	yikn
 黓	yihy
 𪑁	yihy
@@ -33789,7 +33420,6 @@ sort: original
 圁	ybkk
 垔	ybxt
 垽	ybdt
-堙	ybtt
 堷	ybto
 婣	ybnl
 婬	ybnr
@@ -33841,7 +33471,6 @@ sort: original
 蔭	ybcs
 蘟	ybcx
 螾	ybib
-蟫	ybiu
 裀	ybpd
 訔	ybwk
 訡	ybwv
@@ -33872,7 +33501,6 @@ sort: original
 飮	ybrr
 飲	ybrr
 駰	ybmd
-骃	ybmd
 鮣	ybae
 鷣	ybxn
 齗	ybvj
@@ -33880,7 +33508,6 @@ sort: original
 齦	ybvg
 𪘄	ybvb
 𪘟	ybvb
-龂	ybvj
 𠃊	ybvv
 𠖟	ybbd
 𠪚	ybiw
@@ -34038,7 +33665,6 @@ sort: original
 溋	ykdm
 滎	ykhu
 潁	ykbb
-潆	ykdx
 濙	ykdh
 濚	ykdm
 濴	ykdu
@@ -34097,7 +33723,6 @@ sort: original
 鎣	ykhj
 鐛	ykjx
 鑍	ykoj
-锳	ykjy
 霙	ykyy
 鞕	ykgg
 韺	ykly
@@ -34336,7 +33961,6 @@ sort: original
 妋	yznf
 姷	yzno
 孧	yzyz
-尢	yzuv
 峟	yzeo
 峳	yzew
 庮	yzgy
@@ -34355,7 +33979,6 @@ sort: original
 汼	yzdn
 沋	yzdy
 泑	yzdl
-浟	yzdw
 湵	yzdj
 滺	yzdx
 瀀	yzdw
@@ -34370,7 +33993,6 @@ sort: original
 禉	yzpy
 秞	yzhy
 纋	yzyw
-羑	yzyj
 羪	yzyl
 聈	yzel
 肬	yzoy
@@ -34621,7 +34243,6 @@ sort: original
 乻	yufv
 亐	yuav
 伃	yurl
-伛	yurx
 俁	yurd
 俼	yuro
 偊	yury
@@ -34652,12 +34273,10 @@ sort: original
 嬩	yunb
 寙	yubg
 崳	yued
-嵎	yuey
 嶎	yuec
 嶼	yueb
 庽	yugy
 忬	yuxl
-悆	yurx
 惐	yuxa
 慾	yurx
 懙	yuxb
@@ -34668,7 +34287,6 @@ sort: original
 挧	yufx
 捓	yufe
 捥	yufv
-敔	yuww
 斔	yuwy
 斞	yuyu
 旟	yufb
@@ -34677,7 +34295,6 @@ sort: original
 桙	yumn
 棛	yumo
 棜	yumd
-棫	yuma
 楀	yumy
 楡	yumv
 楰	yumy
@@ -34692,31 +34309,24 @@ sort: original
 淢	yuda
 湡	yudy
 漁	yuda
-潏	yudk
 澚	yudv
 澞	yudt
 澦	yudb
 灪	yudp
 灹	yuhq
 焴	yuho
-熨	yuuh
-燠	yuhd
 爩	yuhp
 牏	yupd
 獄	yuqq
 玗	yuwy
 琙	yuwa
 琟	yuwf
-瑀	yuwy
 璵	yuwb
-畬	yurt
 痏	yubo
 瘉	yubd
-瘐	yuby
 癒	yubx
 盓	yudm
 睮	yuod
-矞	yusk
 砡	yuuy
 硢	yuuh
 硲	yuuk
@@ -34730,7 +34340,6 @@ sort: original
 稶	yuha
 穥	yuhb
 穻	yuby
-窬	yubd
 箊	yuvd
 篽	yuve
 籅	yuvb
@@ -34739,13 +34348,11 @@ sort: original
 粖	yumm
 紆	yuyy
 緎	yuya
-纡	yusy
 罭	yusa
 羭	yuyd
 翑	yuxk
 肀	yuvl
 與	yupb
-艅	yuvh
 艈	yuvv
 芌	yuck
 茟	yucy
@@ -34761,7 +34368,6 @@ sort: original
 蘛	yuco
 虶	yuiy
 蜟	yuio
-蝓	yuid
 螸	yubi
 衧	yupy
 袬	yuwy
@@ -34780,9 +34386,7 @@ sort: original
 轝	yupi
 迃	yuzk
 逳	yuzo
-邘	yuye
 邪	yuye
-鄅	yuye
 酑	yuyy
 醧	yuyk
 釪	yujy
@@ -34797,7 +34401,6 @@ sort: original
 閾	yuma
 陓	yuek
 隃	yued
-隩	yued
 雓	yurf
 雤	yupf
 霱	yuyk
@@ -34811,7 +34414,6 @@ sort: original
 騟	yumd
 驈	yumk
 骬	yugy
-髃	yugy
 鬰	yump
 鬱	yump
 𩱖	yugl
@@ -34831,7 +34433,6 @@ sort: original
 鷸	yusn
 鸆	yuhn
 鸒	yupn
-鹬	yusn
 麌	yugt
 齬	yuvk
 𪘚	yuvk
@@ -35094,7 +34695,6 @@ sort: original
 榞	yrmx
 榬	yrmy
 櫞	yrmu
-涴	yrdv
 淵	yrdl
 渁	yrdu
 渆	yrdd
@@ -35107,7 +34707,6 @@ sort: original
 笎	yrve
 緣	yryu
 縁	yryu
-羱	yryx
 茒	yrce
 葾	yrcx
 蒝	yrcx
@@ -35118,7 +34717,6 @@ sort: original
 蜵	yril
 蝝	yriu
 蝯	yriy
-螈	yrix
 衏	yrii
 裫	yrpl
 裷	yrpv
@@ -35396,9 +34994,7 @@ sort: original
 橒	yyms
 殞	yydb
 氳	yyqm
-沄	yyds
 涒	yydk
-涢	yydr
 溳	yydb
 澐	yyds
 煇	yydi
@@ -35410,7 +35006,6 @@ sort: original
 眃	yyos
 磒	yyub
 秐	yyhs
-筼	yyvr
 篔	yyvb
 紜	yyys
 緷	yyyi
@@ -35925,21 +35520,17 @@ sort: original
 偧	varx
 剳	vacd
 厏	vaiv
-咤	vakq
 喥	vaky
 宱	vabv
 怍	vaxv
 抯	vafq
 搾	vafv
 摣	vafq
-柞	vamv
 柤	vamq
 査	vamq
-楂	vama
 樝	vamq
 潳	vado
 灹	vahq
-煠	vahm
 牐	vapj
 甴	vala
 皶	vamy
@@ -35960,7 +35551,6 @@ sort: original
 醡	vayv
 鍘	vajd
 閘	vamj
-霅	vayk
 飵	varv
 鮓	vaav
 鮺	vaya
@@ -36303,7 +35893,6 @@ sort: original
 蔁	vhcu
 賬	vhoi
 遧	vhzu
-鄣	vhle
 鏱	vhju
 長	vhan
 鞝	vhgk
@@ -36608,7 +36197,6 @@ sort: original
 抮	vffp
 挋	vffi
 搸	vffh
-昣	vfop
 枮	vfmk
 栚	vfmt
 桭	vfmn
@@ -36617,13 +36205,11 @@ sort: original
 槙	vfmb
 樼	vfmz
 殝	vfdh
-浈	vfdr
 湞	vfdb
 潧	vfdo
 澵	vfdj
 獉	vfqh
 珎	vfwx
-瑧	vfwh
 甽	vfti
 眕	vfop
 眞	vfbb
@@ -36923,7 +36509,6 @@ sort: original
 剬	vied
 劕	vijd
 劧	viul
-卮	vipv
 厔	viit
 呮	vikb
 坁	vitu
@@ -36941,7 +36526,6 @@ sort: original
 崻	viec
 巵	vipb
 帋	viuj
-帙	viju
 幟	vijo
 庢	vigt
 廌	vigh
@@ -36954,7 +36538,6 @@ sort: original
 懥	vixr
 懫	vixb
 戠	viwo
-扺	vifu
 扻	vifr
 抧	vifb
 拓	vifu
@@ -36964,11 +36547,9 @@ sort: original
 搱	vifu
 摕	vifj
 摨	vifn
-摭	vifh
 摯	vitu
 擲	vife
 擳	vife
-擿	vifz
 斦	vijj
 旘	vifo
 杫	vimv
@@ -36982,15 +36563,12 @@ sort: original
 櫍	vimb
 櫛	vime
 歭	vivc
-氏	vipv
 汥	vidy
 汦	vidu
-泜	vidd
 洔	vidc
 洷	vidt
 淔	vidq
 淽	vidv
-滍	vidi
 滯	vidj
 漐	vitu
 潌	vidt
@@ -37012,10 +36590,8 @@ sort: original
 礩	viub
 祇	vipu
 祑	vipu
-祗	vipd
 祬	vipt
 禃	vipq
-禔	vipr
 秇	vihw
 秓	vihy
 秖	vihu
@@ -37042,7 +36618,6 @@ sort: original
 臷	viut
 臸	viat
 芖	vicd
-茋	vicd
 茝	vicl
 菭	vick
 藢	vicw
@@ -37067,8 +36642,6 @@ sort: original
 貭	vipb
 質	vijb
 贄	vitb
-跖	vizu
-跱	vizc
 蹠	vizh
 蹢	vizk
 躑	vize
@@ -37076,7 +36649,6 @@ sort: original
 軄	viuo
 軹	viib
 輊	viit
-轾	viit
 迣	vizu
 郦	vile
 釞	vijr
@@ -37084,7 +36656,6 @@ sort: original
 銴	vifj
 鋕	vijx
 鑕	vijb
-铚	vijt
 阯	viev
 隲	viem
 隻	viry
@@ -37100,7 +36671,6 @@ sort: original
 鴲	vibn
 鶨	vivn
 鷙	vitn
-黹	viyd
 鼅	viuv
 𠊤	virr
 𠊷	virw
@@ -37353,7 +36923,6 @@ sort: original
 終	vsyd
 緟	vsyv
 腫	vsov
-舯	vsvv
 蔠	vscd
 蚛	vsiv
 蚣	vsis
@@ -37475,7 +37044,6 @@ sort: original
 诪	vzyc
 调	vzyk
 賙	vzok
-赒	vzkk
 軸	vziy
 輈	vziv
 輖	vzik
@@ -37614,13 +37182,11 @@ sort: original
 曯	vuoi
 朮	vuud
 樦	vumv
-橥	vuqm
 櫡	vumo
 櫧	vumo
 櫫	vuum
 欘	vumi
 殶	vuvy
-潴	vudo
 澍	vudc
 濐	vudo
 瀦	vudo
@@ -37658,7 +37224,6 @@ sort: original
 蕏	vuco
 藸	vuco
 蝫	vuio
-蠋	vuii
 蠩	vuio
 蠾	vuii
 袾	vupv
@@ -37670,11 +37235,9 @@ sort: original
 貯	vuod
 跓	vuzv
 跦	vuzv
-躅	vuzi
 軴	vuiv
 迬	vuzv
 逫	vuzy
-邾	vuve
 鉒	vujv
 銖	vujv
 鋳	vujc
@@ -37960,7 +37523,6 @@ sort: original
 圫	vytq
 埻	vytz
 宒	vybm
-屯	vyav
 忳	vyxt
 旽	vyot
 淳	vydz
@@ -38179,13 +37741,11 @@ sort: original
 葘	zict
 蓻	zicw
 薋	zicb
-虸	ziiz
 訿	ziwb
 諮	ziwk
 谘	ziyk
 貲	zivb
 資	zidb
-赀	zivr
 赼	zitr
 趦	zitk
 輜	ziit
@@ -40310,7 +39870,6 @@ sort: original
 龴	sivd
 龷	gsca
 龺	vouu
-鿎	dauz
 㐇	jqjv
 㐈	rurv
 㐉	dkdv
@@ -40397,7 +39956,6 @@ sort: original
 㘻	ybtd
 㙃	bhtb
 㙎	wwtn
-㙘	yctn
 㙡	zstr
 㚋	dnxk
 㚑	lked
@@ -40820,7 +40378,6 @@ sort: original
 䎇	vzvx
 䎍	fuxf
 䎔	fuxc
-䎖	zgbx
 䎙	pbbx
 䎜	hylb
 䏏	xuoy

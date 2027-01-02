@@ -1,0 +1,10 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 小鹤音形三简/全码三选（预留三选空位，目前为空）
+---
+name: flypy.tertiary
+version: "2027.01.02"
+sort: original
+use_preset_vocabulary: false
+...

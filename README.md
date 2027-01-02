@@ -50,14 +50,13 @@ auto_clear: max_length
 | `full_shape` | 半角 / 全角 | 全半角形态 |
 | `s2s` `s2t` `s2hk` `s2tw` | 简体 / 通繁 / 港繁 / 臺繁 | 简繁单选组 |
 | `comment_*` | 注释关 / 拼音 / 注音 / 全码 / 短码 / 简拆 / 细拆 | 注释单选组 |
-| `ext_shortcode_sec_l2` | 关 / 开 | 二简次选 |
 | `ext_full_code_chars` | 关 / 开 | 全码字 |
 | `ext_rare_chars` | 关 / 开 | 生僻字 |
 | `ext_rare_ext` | 关 / 开 | 生僻字扩展 |
 | `eng_comment` | 无释义 / 释义 | 英文中文释义 |
 
 - 上述 `comment_*` 注释组为单选组。
-- 四个 `ext_*` 相互独立，可同时开启，对应词库首次开启时加载，之后常驻。
+- 三个 `ext_*` 相互独立，可同时开启，对应词库首次开启时加载，之后常驻。
 - `Tab` 有注释时上屏当前候选注释，无注释时保持原有按键行为。
 
 ## 三、注释开关
@@ -77,16 +76,15 @@ auto_clear: max_length
 
 ## 四、扩展词库
 
-`lua/flypy_ext.lua` 按开关首次开启时加载对应 `code → 字词` 表，加载后常驻，只响应完全匹配的编码，四个开关彼此独立：
+`lua/flypy_ext.lua` 按开关首次开启时加载对应 `code → 字词` 表，加载后常驻，只响应完全匹配的编码，三个开关彼此独立：
 
 | 开关 | 词库文件 |
 |---|---|
-| `ext_shortcode_sec_l2` | `flypy_dicts/flypy.shortcode.sec.l2.dict.yaml` |
-| `ext_full_code_chars` | `flypy_dicts/flypy.full.code.chars.dict.yaml` |
-| `ext_rare_chars` | `flypy_dicts/flypy.rare.chars.dict.yaml` |
-| `ext_rare_ext` | `flypy_dicts/flypy.rare.ext.chars.dict.yaml` |
+| `ext_full_code_chars` | `flypy_dicts/flypy.fullcode.dict.yaml` |
+| `ext_rare_chars` | `flypy_dicts/flypy.rare.dict.yaml` |
+| `ext_rare_ext` | `flypy_dicts/flypy.rare.ext.dict.yaml` |
 
-候选质量：二简次选 1.8、全码字 0.5、生僻字 -1、生僻字扩展 -2。
+候选质量：全码字 0.5、生僻字 -1、生僻字扩展 -2。
 
 ## 五、删除 / 屏蔽表
 

@@ -26,7 +26,6 @@ patch:
     - comment_short
     - comment_brief
     - comment_detail
-    - ext_shortcode_sec_l2
     - ext_full_code_chars
     - ext_rare_chars
     - ext_rare_ext

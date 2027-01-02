@@ -1,12 +1,11 @@
 -- @nullmeow 开心小鹤 https://github.com/nullmeow/rime-hpyhe
 --[[
-flypy_ext.lua —— 开心小鹤 · 字词典扩展开关（4 个独立布尔开关）翻译器
+flypy_ext.lua —— 开心小鹤 · 字词典扩展开关（3 个独立布尔开关）翻译器
 
 每个开关彼此独立，可同时开启（默认全部关闭）：
-  ext_shortcode_sec_l2 → flypy_dicts/flypy.shortcode.sec.l2.dict.yaml   二简次选
-  ext_full_code_chars  → flypy_dicts/flypy.full.code.chars.dict.yaml    全码字
-  ext_rare_chars       → flypy_dicts/flypy.rare.chars.dict.yaml         生僻字
-  ext_rare_ext         → flypy_dicts/flypy.rare.ext.chars.dict.yaml     生僻字扩展
+  ext_full_code_chars  → flypy_dicts/flypy.fullcode.dict.yaml    全码字
+  ext_rare_chars       → flypy_dicts/flypy.rare.dict.yaml         生僻字
+  ext_rare_ext         → flypy_dicts/flypy.rare.ext.dict.yaml     生僻字扩展
 
 实现说明：
   * 全部关闭时只做几个 option 检查就退出，不读文件、不建表；
@@ -17,15 +16,14 @@ flypy_ext.lua —— 开心小鹤 · 字词典扩展开关（4 个独立布尔�
   * 紧凑索引挂在 env 上，随引擎环境销毁而释放；开关关闭不释放、重开零重建；
   * 后续查询 O(1)，多开关同时开启时按固定顺序合并并去重；
   * 只响应输入码完全相等的条目（与原 table_translator 精确查码一致）；
-  * 候选质量低于主码表：二简次选 1.8，全码字 0.5，生僻字 -1，生僻字扩展 -2。
+  * 候选质量低于主码表：全码字 0.5，生僻字 -1，生僻字扩展 -2。
 ]]
 
 local DIR = "flypy_dicts/"
 local ORDER = {
-  { option = "ext_shortcode_sec_l2", file = DIR .. "flypy.shortcode.sec.l2.dict.yaml", quality = 1.8,  type = "ext_shortcode_sec_l2", len = 2 },
-  { option = "ext_full_code_chars",  file = DIR .. "flypy.full.code.chars.dict.yaml",  quality = 0.5,  type = "ext_full_code_chars",  len = 4 },
-  { option = "ext_rare_chars",       file = DIR .. "flypy.rare.chars.dict.yaml",       quality = -1.0, type = "ext_rare_chars",       len = 4 },
-  { option = "ext_rare_ext",         file = DIR .. "flypy.rare.ext.chars.dict.yaml",   quality = -2.0, type = "ext_rare_ext",         len = 4 },
+  { option = "ext_full_code_chars",  file = DIR .. "flypy.fullcode.dict.yaml",  quality = 0.5,  type = "ext_full_code_chars",  len = 4 },
+  { option = "ext_rare_chars",       file = DIR .. "flypy.rare.dict.yaml",       quality = -1.0, type = "ext_rare_chars",       len = 4 },
+  { option = "ext_rare_ext",         file = DIR .. "flypy.rare.ext.dict.yaml",   quality = -2.0, type = "ext_rare_ext",         len = 4 },
 }
 local data_dirs = nil
 
